@@ -3,361 +3,739 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pontemetria Alquímica | Aferição Comportamental</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>Pontemetria Alquímica | Aferição Comportamental (PO-1217)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-page: #f8f6f2;
-      --bg-surface: #ffffff;
-      --bg-card: #ffffff;
-      --bg-subtle: #f1ede4;
-      --bg-input: #fcfbf9;
-      --bg-opt: #faf8f5;
-      --bg-hero: radial-gradient(circle at 50% 0%, #fffdf8 0%, #f3eee4 100%);
-      --border-light: #e2d9c8;
-      --border-input: #d6cbb8;
-      --border-gold: #c59b27;
-      --gold: #9a7414;
-      --gold-bright: #b88917;
-      --gold-tint: rgba(184, 137, 23, 0.12);
-      --silver: #64748b;
-      --text-main: #1c1917;
-      --text-hero: #181411;
-      --text-muted: #57534e;
-      --text-hint: #686158;
-      --chaos-alert: #dc2626;
-      --shadow-sm: 0 2px 8px rgba(28, 25, 23, 0.04);
-      --shadow-md: 0 10px 28px rgba(28, 25, 23, 0.07);
-      --shadow-lg: 0 18px 40px rgba(28, 25, 23, 0.09);
+      /* Tema Claro (Padrão ao abrir) */
+      --bg-page: #F6F5F2;
+      --bg-surface: #FFFFFF;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #EFECE6;
+      --bg-input: #FFFFFF;
+      --bg-opt: #FAF9F6;
+      --bg-hero: #FFFFFF;
+      --border-light: #111111;
+      --border-soft: #DCD8D0;
+      --border-input: #111111;
+      --border-gold: #C5A059;
+      --gold: #C5A059;
+      --gold-dark: #A6823D;
+      --gold-bright: #C5A059;
+      --gold-tint: rgba(197, 160, 89, 0.14);
+      --silver: #555555;
+      --text-main: #111111;
+      --text-hero: #111111;
+      --text-muted: #525252;
+      --text-hint: #5C5C5C;
 
-      /* SVG Light Theme */
-      --svg-bg: #fcfaf5;
-      --svg-stroke-outer: #c59b27;
-      --svg-stroke-inner: #dfd3bc;
-      --svg-box-fill: #ffffff;
-      --svg-symbol: #9a7414;
-      --svg-orbit: #d6cbb8;
-      --svg-label: #85620c;
-      --svg-score: #1c1917;
-      --svg-sub: #57534e;
-      --svg-cav-stroke: #c5b79c;
-      --svg-cav-txt: #78716c;
+      /* Cores Semânticas do Termômetro e Status */
+      --status-sov: #2E8B57;
+      --status-sov-bg: #EDF7F1;
+      --status-inert: #EAB308;
+      --status-inert-bg: #FEFCE8;
+      --chaos-alert: #C92A2A;
+      --chaos-bg: #FDF2F2;
+
+      --shadow-sm: 0 2px 8px rgba(17, 17, 17, 0.04);
+      --shadow-md: 0 8px 24px rgba(17, 17, 17, 0.06);
+      --shadow-lg: 0 14px 34px rgba(17, 17, 17, 0.08);
+
+      /* SVG Tema Claro: linhas estruturais em preto nítido (#111111) */
+      --svg-bg: #FFFFFF;
+      --svg-stroke-outer: #111111;
+      --svg-stroke-inner: #111111;
+      --svg-box-fill: #FFFFFF;
+      --svg-symbol: #111111;
+      --svg-orbit: #111111;
+      --svg-label: #111111;
+      --svg-score: #111111;
+      --svg-sub: #525252;
+      --svg-cav-stroke: #111111;
+      --svg-cav-txt: #525252;
+      --svg-gold-accent: #111111;
+      --svg-tri-border: #111111;
     }
 
     body.dark-theme {
-      --bg-page: #120e0b;
-      --bg-surface: #1b1510;
-      --bg-card: #231b15;
-      --bg-subtle: #140f0c;
-      --bg-input: #0d0a08;
-      --bg-opt: #140f0c;
-      --bg-hero: linear-gradient(180deg, #1f1712 0%, #120e0b 100%);
-      --border-light: #5c4628;
-      --border-input: #5c4628;
-      --border-gold: #d4af37;
-      --gold: #d4af37;
-      --gold-bright: #f3d576;
-      --gold-tint: rgba(212, 175, 55, 0.14);
-      --silver: #cbd5e1;
-      --text-main: #f2ece4;
-      --text-hero: #f3d576;
-      --text-muted: #a6998a;
-      --text-hint: #c9b99f;
-      --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.5);
-      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.75);
-      --shadow-lg: 0 16px 38px rgba(0, 0, 0, 0.9);
+      /* Tema Escuro — Paleta Oficial do Portal */
+      --bg-page: #0A0A0A;
+      --bg-surface: #141414;
+      --bg-card: #141414;
+      --bg-subtle: #1C1C1C;
+      --bg-input: #0A0A0A;
+      --bg-opt: #0F0F0F;
+      --bg-hero: #0A0A0A;
+      --border-light: #262626;
+      --border-soft: #262626;
+      --border-input: #333333;
+      --border-gold: #C5A059;
+      --gold: #C5A059;
+      --gold-dark: #A6823D;
+      --gold-bright: #D4B26A;
+      --gold-tint: rgba(197, 160, 89, 0.14);
+      --silver: #9E9E9E;
+      --text-main: #F5F5F0;
+      --text-hero: #F5F5F0;
+      --text-muted: #9E9E9E;
+      --text-hint: #9E9E9E;
 
-      /* SVG Dark Theme */
-      --svg-bg: #17120e;
-      --svg-stroke-outer: #6e5430;
-      --svg-stroke-inner: #4a371f;
-      --svg-box-fill: #0f0c09;
-      --svg-symbol: #f3d576;
-      --svg-orbit: #3d2d1a;
-      --svg-label: #d4af37;
-      --svg-score: #f2ece4;
-      --svg-sub: #c9b99f;
-      --svg-cav-stroke: #5c4628;
-      --svg-cav-txt: #7d6d5d;
+      --status-sov: #2E8B57;
+      --status-sov-bg: rgba(46, 139, 87, 0.14);
+      --status-inert: #EAB308;
+      --status-inert-bg: rgba(234, 179, 8, 0.14);
+      --chaos-alert: #C92A2A;
+      --chaos-bg: rgba(201, 42, 42, 0.14);
+
+      --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.45);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.65);
+      --shadow-lg: 0 16px 38px rgba(0, 0, 0, 0.8);
+
+      /* SVG Tema Escuro: linhas e destaques em Ouro Fosco (#C5A059) */
+      --svg-bg: #141414;
+      --svg-stroke-outer: #C5A059;
+      --svg-stroke-inner: rgba(197, 160, 89, 0.45);
+      --svg-box-fill: #0A0A0A;
+      --svg-symbol: #C5A059;
+      --svg-orbit: rgba(197, 160, 89, 0.45);
+      --svg-label: #C5A059;
+      --svg-score: #F5F5F0;
+      --svg-sub: #C5A059;
+      --svg-cav-stroke: #C5A059;
+      --svg-cav-txt: #9E9E9E;
+      --svg-gold-accent: #C5A059;
+      --svg-tri-border: #C5A059;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; }
-    html { scroll-behavior: smooth; }
-    body { background: var(--bg-page); color: var(--text-main); line-height: 1.6; padding-bottom: 85px; -webkit-font-smoothing: antialiased; transition: background 0.25s, color 0.25s; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
 
-    /* Cabeçalho Limpo */
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      background: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+      padding-bottom: 56px;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.25s, color 0.25s;
+    }
+
+    /* Tipografia Montserrat em títulos, cabeçalhos, placares e números */
+    h1, h2, h3, h4,
+    .font-heading,
+    .hero-eyebrow,
+    .board-header,
+    .domain-badge,
+    .laudo-num,
+    .laudo-code,
+    .laudo-block-title,
+    .state-banner-title,
+    .state-banner-igf,
+    .igf-score-num,
+    .igf-pct-num,
+    .tria-count-num,
+    .dom-row-score,
+    .dom-row-pct,
+    .dom-status-pill,
+    #pranchaSVG text,
+    #laudoRadarSVG text,
+    #laudoStackedSVG text,
+    #laudoPranchaMount svg text {
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Controle de Visibilidade do Modo Aluno / Operador */
+    .operator-only {
+      display: none !important;
+    }
+    body.mode-operator .operator-only {
+      display: inline-flex !important;
+    }
+    body.mode-operator div.operator-only {
+      display: block !important;
+    }
+
+    /* Cabeçalho */
     .hero-section {
       background: var(--bg-hero);
-      border-bottom: 1px solid var(--border-light);
-      padding: 24px 16px 22px;
+      border-bottom: 1.5px solid var(--border-light);
+      padding: 18px 16px 22px;
       text-align: center;
       position: relative;
     }
-    .theme-toggle-bar {
-      max-width: 1340px;
-      margin: 0 auto 10px;
+
+    .top-controls-bar {
+      max-width: 960px;
+      margin: 0 auto 14px;
       display: flex;
-      justify-content: flex-end;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-soft);
     }
+
+    .brand-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .site-brand-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      color: var(--text-hero);
+    }
+
+    .site-logo {
+      height: 28px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    .site-brand-name {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text-hero);
+    }
+
+    body.dark-theme .site-brand-name {
+      color: var(--gold);
+    }
+
+    .back-portal-link {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding-left: 12px;
+      border-left: 1px solid var(--border-soft);
+      transition: color 0.18s ease;
+    }
+
+    .back-portal-link:hover {
+      color: var(--gold);
+    }
+
+    .top-controls-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      border: 1.5px solid var(--border-light);
+      border-radius: 4px;
+      overflow: hidden;
+      background: var(--bg-surface);
+    }
+
+    body.dark-theme .mode-switch {
+      border-color: var(--border-gold);
+    }
+
+    .mode-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 6px 12px;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .mode-btn.active {
+      background: var(--text-main);
+      color: var(--bg-surface);
+    }
+
+    body.dark-theme .mode-btn.active {
+      background: var(--gold);
+      color: #0A0A0A;
+    }
+
     .theme-btn {
       background: var(--bg-surface);
-      border: 1px solid var(--border-input);
+      border: 1.5px solid var(--border-light);
       color: var(--text-main);
       padding: 6px 13px;
-      border-radius: 999px;
+      border-radius: 4px;
       cursor: pointer;
-      font-size: 0.75rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem;
       font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
       display: inline-flex;
       align-items: center;
       gap: 6px;
       box-shadow: var(--shadow-sm);
       transition: all 0.2s;
     }
-    .theme-btn:hover { border-color: var(--gold-bright); }
+
+    body.dark-theme .theme-btn {
+      border-color: var(--border-gold);
+      color: var(--gold);
+    }
+
+    .theme-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
 
     .hero-eyebrow {
       display: inline-block;
       background: var(--gold-tint);
-      color: var(--gold);
+      color: var(--gold-dark);
       border: 1px solid var(--border-gold);
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       font-weight: 800;
-      letter-spacing: 1.8px;
+      letter-spacing: 1.6px;
       text-transform: uppercase;
-      padding: 6px 16px;
-      border-radius: 999px;
+      padding: 5px 15px;
+      border-radius: 4px;
       margin-bottom: 10px;
     }
+
+    body.dark-theme .hero-eyebrow {
+      color: var(--gold);
+    }
+
+    .hero-section h1 {
+      font-size: clamp(1.3rem, 3.6vw, 1.85rem);
+      font-weight: 800;
+      color: var(--text-hero);
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
     .hero-section p {
       color: var(--text-muted);
-      font-size: 0.96rem;
-      max-width: 620px;
+      font-size: clamp(0.84rem, 2.2vw, 0.94rem);
+      max-width: 640px;
       margin: 0 auto;
     }
 
     @keyframes pulseGold {
-      0% { box-shadow: 0 0 0 0 rgba(184, 137, 23, 0.45); }
-      70% { box-shadow: 0 0 0 12px rgba(184, 137, 23, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(184, 137, 23, 0); }
+      0% { box-shadow: 0 0 0 0 rgba(197, 160, 89, 0.45); }
+      70% { box-shadow: 0 0 0 12px rgba(197, 160, 89, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(197, 160, 89, 0); }
     }
     .btn-pulse { animation: pulseGold 2.4s infinite; }
 
-    .container { max-width: 1340px; margin: 0 auto; padding: 20px 16px; }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px;
+    }
 
-    /* Formulário de Identificação */
+    /* Formulário de Identificação (Barra Superior) */
     .intake-card {
       background: var(--bg-surface);
-      border: 1px solid var(--border-light);
-      border-radius: 14px;
+      border: 1.5px solid var(--border-light);
+      border-radius: 10px;
       padding: 16px 20px;
-      margin-bottom: 20px;
-      box-shadow: var(--shadow-md);
-      display: grid;
-      grid-template-columns: 1.6fr 190px auto auto;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: flex-end;
       gap: 12px;
-      align-items: end;
     }
-    .field-group { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .field-name {
+      flex: 2;
+    }
+
+    .field-birth {
+      flex: 1;
+    }
+
+    .intake-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
     .field-group label {
-      font-size: 0.72rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.7rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.7px;
+      letter-spacing: 0.08em;
       color: var(--text-muted);
     }
-    input[type="text"], input[type="date"], textarea {
+
+    input[type="text"], input[type="date"] {
       background: var(--bg-input);
-      border: 1px solid var(--border-input);
+      border: 1.5px solid var(--border-input);
       color: var(--text-main);
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-size: 0.94rem;
+      padding: 0 12px;
+      border-radius: 4px;
+      font-size: 0.92rem;
       width: 100%;
       max-width: 100%;
       min-width: 0;
       height: 42px;
       transition: border-color 0.2s, box-shadow 0.2s;
     }
-    textarea { height: auto; }
+
     input[type="date"] {
       -webkit-appearance: none;
       appearance: none;
       display: block;
     }
-    body.dark-theme input[type="date"] { color-scheme: dark; }
-    input[type="text"]:focus, input[type="date"]:focus, textarea:focus {
+
+    body.dark-theme input[type="date"] {
+      color-scheme: dark;
+    }
+
+    input[type="text"]:focus, input[type="date"]:focus {
       outline: none;
-      border-color: var(--gold-bright);
-      box-shadow: 0 0 0 3px rgba(184, 137, 23, 0.16);
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.18);
     }
 
     .btn {
-      background: linear-gradient(135deg, #b88917 0%, #966e0e 100%);
-      border: 1px solid #8a640b;
-      color: #ffffff;
-      padding: 0 18px;
+      font-family: 'Montserrat', sans-serif;
+      background: var(--gold);
+      border: 1.5px solid var(--gold-dark);
+      color: #0A0A0A;
+      padding: 0 16px;
       height: 42px;
-      border-radius: 8px;
+      border-radius: 4px;
       cursor: pointer;
       font-weight: 700;
-      font-size: 0.82rem;
+      font-size: 0.75rem;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
-      transition: all 0.2s;
-      box-shadow: 0 4px 12px rgba(150, 110, 14, 0.22);
+      letter-spacing: 0.08em;
+      transition: all 0.18s ease;
       white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
     }
-    .btn:hover { background: linear-gradient(135deg, #c7961b 0%, #a37810 100%); transform: translateY(-1px); }
+
+    .btn:hover {
+      background: var(--gold-bright);
+      border-color: var(--gold);
+      transform: translateY(-1px);
+    }
+
     .btn-secondary {
       background: var(--bg-surface);
-      border: 1px solid var(--border-input);
-      color: var(--text-muted);
-      box-shadow: var(--shadow-sm);
-    }
-    .btn-secondary:hover {
-      border-color: var(--gold-bright);
+      border: 1.5px solid var(--border-input);
       color: var(--text-main);
     }
 
-    @media (max-width: 900px) {
-      .intake-card {
-        grid-template-columns: 1fr 1fr;
-        padding: 14px;
-        gap: 10px;
-      }
-      .intake-card .field-name {
-        grid-column: 1 / -1;
-      }
-      .intake-card .field-birth {
-        grid-column: 1 / -1;
-      }
-      .intake-card .btn {
-        width: 100%;
-        padding: 0 10px;
-        font-size: 0.78rem;
-      }
+    .btn-secondary:hover {
+      background: var(--text-main);
+      border-color: var(--text-main);
+      color: var(--bg-surface);
     }
 
-    /* Layout Principal Lado a Lado */
-    .workspace-grid { display: grid; grid-template-columns: 620px 1fr; gap: 28px; align-items: start; }
-    @media (max-width: 1080px) { .workspace-grid { grid-template-columns: 1fr; } }
+    body.dark-theme .btn-secondary {
+      background: var(--bg-surface);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    body.dark-theme .btn-secondary:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #0A0A0A;
+    }
+
+    .intake-actions .btn {
+      min-width: 140px;
+      height: 42px;
+      padding: 0 16px;
+      white-space: nowrap;
+      font-size: 0.75rem;
+    }
+
+    /* Layout Principal em Coluna Única: Prancha no topo e 21 Perguntas abaixo */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: start;
+      width: 100%;
+    }
 
     .board-wrapper {
-      position: -webkit-sticky;
-      position: sticky;
-      top: 16px;
-      z-index: 95;
+      position: static !important;
+      z-index: 1;
       background: var(--bg-surface);
-      border: 1px solid var(--border-light);
-      border-radius: 16px;
-      padding: 16px;
-      box-shadow: var(--shadow-lg);
+      border: 1.5px solid var(--border-light);
+      border-radius: 10px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow-md);
       display: flex;
       flex-direction: column;
       align-items: center;
+      width: 100%;
     }
+
     .board-header {
       width: 100%;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.76rem;
-      font-weight: 700;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.75rem;
+      font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 1.1px;
-      color: var(--gold);
-      border-bottom: 1px solid var(--border-light);
+      letter-spacing: 0.1em;
+      color: var(--text-main);
+      border-bottom: 1px solid var(--border-soft);
       padding-bottom: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
-    #pranchaSVG { width: 100%; max-width: 580px; height: auto; display: block; }
-    @media (max-width: 1080px) {
-      .board-wrapper { top: 0; padding: 8px 10px; margin-bottom: 18px; border-radius: 0 0 14px 14px; }
-      .board-header { font-size: 0.72rem; padding-bottom: 6px; margin-bottom: 8px; }
-      #pranchaSVG { max-height: 43vh; max-width: 460px; }
+
+    body.dark-theme .board-header {
+      color: var(--gold);
+    }
+
+    #pranchaSVG {
+      width: 100%;
+      max-width: 480px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 900px) {
+      .container {
+        padding: 14px;
+      }
+      .intake-card {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+        padding: 14px;
+      }
+      .field-name,
+      .field-birth {
+        flex: none;
+        width: 100%;
+      }
+      .intake-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        width: 100%;
+      }
+      body.mode-student .intake-actions {
+        grid-template-columns: 1fr;
+      }
+      .intake-actions .btn {
+        min-width: 0;
+        width: 100%;
+        height: 42px;
+        padding: 0 10px;
+      }
+      .workspace-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+      .board-wrapper {
+        position: static !important;
+        padding: 14px;
+        border-radius: 10px;
+      }
+      .board-header {
+        font-size: 0.72rem;
+        padding-bottom: 6px;
+        margin-bottom: 8px;
+      }
+      #pranchaSVG {
+        width: 100%;
+        max-width: 380px;
+        height: auto;
+        margin: 0 auto;
+      }
+      .domain-card {
+        padding: 14px;
+        margin-bottom: 14px;
+      }
+      .domain-header {
+        padding-bottom: 6px;
+        margin-bottom: 8px;
+      }
+      .question-item {
+        padding: 10px 0;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .hero-section {
+        padding: 14px 12px 18px;
+      }
+      .top-controls-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      .top-controls-right {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .back-portal-link {
+        padding-left: 0;
+        border-left: none;
+      }
+      #pranchaSVG {
+        max-width: 310px;
+      }
     }
 
     .legend-bar {
       display: inline-flex;
-      flex-wrap: nowrap;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      margin-top: 8px;
+      gap: 8px 12px;
+      margin-top: 10px;
       font-size: 0.72rem;
       font-weight: 600;
       color: var(--text-muted);
       background: var(--bg-subtle);
-      padding: 4px 12px;
+      padding: 6px 14px;
       border-radius: 999px;
       width: auto;
       max-width: 100%;
-      line-height: 1.2;
+      line-height: 1.3;
     }
+
     .legend-item { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
     .dot-gold { width: 8px; height: 8px; flex-shrink: 0; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fef08a, #ca8a04); border: 1px solid #a16207; }
     .dot-silver { width: 8px; height: 8px; flex-shrink: 0; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffffff, #94a3b8); border: 1px solid #64748b; }
     .dot-iron { width: 8px; height: 8px; flex-shrink: 0; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #64748b, #1e293b); border: 1px solid #0f172a; }
-    @media (max-width: 600px) {
-      .legend-bar {
-        gap: 6px;
-        padding: 3px 8px;
-        font-size: 0.64rem;
-        margin-top: 6px;
-      }
+
+    @media (max-width: 540px) {
+      .legend-bar { border-radius: 8px; padding: 6px 10px; font-size: 0.68rem; gap: 6px 10px; }
     }
 
     /* Cards das 21 Perguntas */
     .domain-card {
       background: var(--bg-card);
-      border: 1px solid var(--border-light);
-      border-radius: 14px;
+      border: 1.5px solid var(--border-light);
+      border-radius: 10px;
       padding: 18px 20px;
       margin-bottom: 16px;
       box-shadow: var(--shadow-sm);
     }
+
     .domain-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-soft);
       padding-bottom: 8px;
       margin-bottom: 12px;
       gap: 8px;
     }
-    .domain-header h2 { font-size: 1.05rem; font-weight: 800; color: var(--text-main); }
-    body.dark-theme .domain-header h2 { color: var(--gold); }
-    .domain-badge {
-      font-size: 0.7rem;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-weight: 700;
+
+    .domain-header h2 {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--text-main);
       text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    body.dark-theme .domain-header h2 { color: var(--gold); }
+
+    .domain-mineral-sub {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .domain-badge {
+      font-size: 0.68rem;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
       background: var(--bg-subtle);
       color: var(--text-muted);
-      border: 1px solid var(--border-light);
+      border: 1px solid var(--border-soft);
       white-space: nowrap;
     }
+
+    .status-0 { color: var(--status-sov); border-color: var(--status-sov); background: var(--status-sov-bg); }
+    .status-1 { color: var(--status-inert); border-color: var(--status-inert); background: var(--status-inert-bg); }
+    .status-2 { color: var(--chaos-alert); border-color: var(--chaos-alert); background: var(--chaos-bg); }
+
     .question-item {
       display: flex;
       flex-direction: column;
       gap: 5px;
       padding: 12px 0;
-      border-bottom: 1px dashed var(--border-light);
+      border-bottom: 1px dashed var(--border-soft);
     }
     .question-item:last-child { border-bottom: none; padding-bottom: 2px; }
-    .q-text { font-size: 0.98rem; font-weight: 700; color: var(--text-main); }
-    .q-hint { font-size: 0.84rem; color: var(--text-hint); margin-bottom: 4px; }
-    .options-group { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-    @media (max-width: 520px) {
+    .q-text { font-size: 0.96rem; font-weight: 700; color: var(--text-main); }
+    .q-hint { font-size: 0.83rem; color: var(--text-hint); margin-bottom: 4px; }
+
+    .options-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 540px) {
       .domain-card { padding: 14px; }
-      .q-text { font-size: 0.93rem; }
+      .domain-header { flex-wrap: wrap; }
+      .q-text { font-size: 0.92rem; }
       .q-hint { font-size: 0.8rem; }
-      .options-group { grid-template-columns: repeat(3, 1fr); gap: 5px; }
-      .opt-btn { padding: 8px 4px; font-size: 0.71rem; line-height: 1.25; }
+      .options-group { grid-template-columns: 1fr; gap: 6px; }
+      .opt-btn { padding: 11px 10px; font-size: 0.76rem; line-height: 1.25; }
     }
 
     .opt-btn {
@@ -365,1101 +743,2207 @@
       border: 1px solid var(--border-input);
       color: var(--text-muted);
       padding: 10px 8px;
-      border-radius: 8px;
+      border-radius: 4px;
       cursor: pointer;
-      font-size: 0.81rem;
+      font-size: 0.78rem;
       font-weight: 700;
       transition: all 0.15s;
       text-align: center;
     }
-    .opt-btn:hover { border-color: var(--gold-bright); color: var(--text-main); }
+
+    .opt-btn:hover { border-color: var(--gold); color: var(--text-main); }
+
     .opt-btn.selected-0 {
-      background: #fef9c3;
-      border-color: #ca8a04;
-      color: #854d0e;
-    }
-    body.dark-theme .opt-btn.selected-0 {
-      background: rgba(212, 175, 55, 0.22);
-      border-color: #f3d576;
-      color: #fff0a8;
+      background: var(--status-sov-bg);
+      border: 1.5px solid var(--status-sov);
+      color: var(--status-sov);
     }
     .opt-btn.selected-1 {
-      background: #f1f5f9;
-      border-color: #64748b;
-      color: #1e293b;
-    }
-    body.dark-theme .opt-btn.selected-1 {
-      background: rgba(184, 194, 204, 0.22);
-      border-color: #cbd5e1;
-      color: #ffffff;
+      background: var(--status-inert-bg);
+      border: 1.5px solid var(--status-inert);
+      color: var(--status-inert);
     }
     .opt-btn.selected-2 {
-      background: #1e293b;
-      border-color: #0f172a;
-      color: #ffffff;
+      background: #111111;
+      border: 1.5px solid #111111;
+      color: #FFFFFF;
     }
     body.dark-theme .opt-btn.selected-2 {
-      background: rgba(30, 27, 25, 0.95);
-      border-color: #a6998a;
-      color: #e6dfd5;
-    }
-
-    /* Seção de Resultados (Visão do Operador) */
-    .results-section { display: none; margin-top: 28px; width: 100%; }
-    .pain-hero-card {
-      background: linear-gradient(180deg, #fff5f5 0%, #ffffff 100%);
-      border: 2px solid var(--chaos-alert);
-      border-radius: 16px;
-      padding: 22px;
-      box-shadow: var(--shadow-md);
-      margin-bottom: 18px;
-    }
-    body.dark-theme .pain-hero-card {
-      background: linear-gradient(180deg, #241412 0%, #160f0d 100%);
-    }
-    .pain-hero-card.sovereign-mode {
-      background: linear-gradient(180deg, #fefce8 0%, #ffffff 100%);
-      border-color: var(--gold-bright);
-    }
-    body.dark-theme .pain-hero-card.sovereign-mode {
-      background: linear-gradient(180deg, #241e12 0%, #16120d 100%);
-    }
-    .pain-tag {
-      display: inline-block;
       background: var(--chaos-alert);
-      color: #ffffff;
-      font-weight: 800;
-      font-size: 0.74rem;
-      letter-spacing: 1.2px;
-      text-transform: uppercase;
-      padding: 5px 12px;
-      border-radius: 6px;
-      margin-bottom: 8px;
-    }
-    .pain-tag.gold-tag { background: var(--gold-bright); color: #120e0b; }
-    .pain-title { font-size: 1.65rem; font-weight: 800; color: var(--text-main); text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 5px; }
-    .pain-sub { font-size: 0.96rem; font-weight: 600; color: var(--text-muted); }
-    @media (max-width: 600px) {
-      .pain-title { font-size: 1.35rem; }
-      .pain-sub { font-size: 0.88rem; }
+      border-color: var(--chaos-alert);
+      color: #FFFFFF;
     }
 
-    .results-grid-desktop { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 18px; }
-    @media (max-width: 900px) { .results-grid-desktop { grid-template-columns: 1fr; } }
-
-    .thermo-card, .synthesis-card, .summary-panel, .confirm-card {
+    /* =====================================================================
+       LAUDO TÉCNICO LIMPO (EXCLUSIVAMENTE 5 BLOCOS OBJETIVOS)
+       ===================================================================== */
+    .results-section {
+      display: none;
+      margin-top: 32px;
       background: var(--bg-surface);
-      border: 1px solid var(--border-light);
-      border-radius: 14px;
-      padding: 20px;
-      box-shadow: var(--shadow-sm);
+      border: 1.5px solid var(--border-light);
+      border-radius: 10px;
+      padding: 26px;
+      box-shadow: var(--shadow-md);
     }
-    .thermo-header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-    .thermo-pct { font-size: 2.2rem; font-weight: 800; color: var(--text-main); }
-    body.dark-theme .thermo-pct { color: var(--gold-bright); }
-    .thermo-band { font-size: 0.82rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; }
-    .thermo-bar-bg { width: 100%; height: 13px; background: var(--bg-subtle); border-radius: 999px; overflow: hidden; margin-bottom: 12px; }
-    .thermo-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #eab308 0%, #94a3b8 45%, #dc2626 85%); transition: width 0.5s ease; }
-    .thermo-arg { font-size: 0.94rem; color: var(--text-main); margin-bottom: 12px; }
-    .thermo-meta { font-size: 0.82rem; color: var(--text-muted); font-family: monospace; border-top: 1px dashed var(--border-light); padding-top: 10px; word-break: break-word; }
 
-    .synthesis-card h4, .summary-panel h4 {
-      font-size: 0.84rem;
+    .laudo-block {
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      background: var(--bg-card);
+    }
+
+    .laudo-block-title {
+      font-size: 0.76rem;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.9px;
-      color: var(--gold);
-      margin-bottom: 12px;
-      border-bottom: 1px solid var(--border-light);
+      letter-spacing: 0.12em;
+      color: var(--gold-dark);
+      border-bottom: 1px solid var(--border-soft);
       padding-bottom: 8px;
-    }
-    .synthesis-text { font-size: 0.95rem; color: var(--text-main); line-height: 1.65; }
-    .duality-box {
-      margin-top: 14px;
-      padding: 13px;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-input);
-      border-left: 4px solid #475569;
-      border-radius: 8px;
-      font-size: 0.92rem;
-      color: var(--text-main);
+      margin-bottom: 14px;
     }
 
-    .summary-panel { margin-bottom: 18px; }
-    .clean-list { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 0.9rem; color: var(--text-main); }
-    @media (max-width: 850px) { .clean-list { grid-template-columns: 1fr; } }
-    .clean-list li {
-      padding: 10px 12px;
-      background: var(--bg-opt);
+    body.dark-theme .laudo-block-title {
+      color: var(--gold);
+    }
+
+    /* BLOCO 1 — Autenticidade */
+    .auth-header-grid {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .auth-name {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.15;
+    }
+
+    .auth-meta {
+      margin-top: 6px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+    }
+
+    .laudo-code {
+      background: #111111;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 8px 14px;
+      border-radius: 4px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    /* BANNER DE DESTAQUE DO ESTADO PRINCIPAL NO TOPO DO LAUDO */
+    .state-highlight-banner {
+      border: 1.5px solid var(--border-light);
+      border-left: 5px solid var(--status-sov);
       border-radius: 8px;
-      border: 1px solid var(--border-light);
-      border-left: 4px solid var(--border-gold);
+      padding: 18px 22px;
+      margin-bottom: 18px;
+      background: var(--status-sov-bg);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      font-weight: 600;
+      flex-wrap: wrap;
+      gap: 14px;
     }
-    .clean-list li.st-chaos { border-left-color: var(--chaos-alert); background: rgba(220, 38, 38, 0.08); }
-    .clean-list li.st-inert { border-left-color: #64748b; background: rgba(100, 116, 139, 0.08); }
-    .clean-list li.st-sov { border-left-color: #ca8a04; background: rgba(202, 138, 4, 0.08); }
 
-    .confirm-card {
-      border: 1.5px solid var(--gold-bright);
-      margin-bottom: 20px;
-    }
-    .confirm-card h4 {
-      font-size: 0.86rem;
+    .state-banner-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.68rem;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.9px;
-      color: var(--gold);
-      margin-bottom: 12px;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
     }
-    .confirm-guide { display: flex; flex-direction: column; gap: 10px; font-size: 0.92rem; color: var(--text-muted); margin-bottom: 14px; line-height: 1.58; }
-    .confirm-guide strong { color: var(--text-main); }
-    .final-copy-bar { text-align: center; margin-top: 20px; }
-    .final-copy-bar .btn { height: auto; padding: 14px 26px; white-space: normal; }
 
-    .status-0 { color: #854d0e; border-color: #eab308; background: #fef9c3; }
-    .status-1 { color: #334155; border-color: #94a3b8; background: #f1f5f9; }
-    .status-2 { color: #b91c1c; border-color: #f87171; background: #fee2e2; }
-    body.dark-theme .status-0 { color: #f3d576; border-color: #d4af37; background: #0d0a08; }
-    body.dark-theme .status-1 { color: #e2e8f0; border-color: #94a3b8; background: #0d0a08; }
-    body.dark-theme .status-2 { color: #ff9c94; border-color: #c93b2b; background: #0d0a08; }
+    .state-banner-title {
+      font-size: clamp(1.25rem, 4vw, 1.7rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      line-height: 1.1;
+    }
 
-    .nav-floats { position: fixed; bottom: 10px; right: 10px; display: flex; flex-direction: column; gap: 5px; z-index: 200; }
-    .float-btn {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-input);
+    .state-banner-metrics {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .state-banner-igf {
+      font-size: clamp(1.4rem, 4vw, 1.85rem);
+      font-weight: 800;
       color: var(--text-main);
-      padding: 6px 10px;
+      line-height: 1;
+    }
+
+    .state-banner-pct {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(0.95rem, 3vw, 1.15rem);
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 4px;
+      border: 1.5px solid currentColor;
+    }
+
+    /* FAIXA DE DESTAQUE DOS DOMÍNIOS EM CAOS (FOCO DE DIREÇÃO) */
+    .chaos-focus-banner {
+      border: 1px solid var(--border-soft);
+      border-left: 5px solid var(--chaos-alert);
       border-radius: 8px;
-      cursor: pointer;
+      padding: 14px 20px;
+      margin-bottom: 18px;
+      background: var(--chaos-bg);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .chaos-focus-banner.is-clear {
+      border-left-color: var(--status-sov);
+      background: var(--status-sov-bg);
+    }
+
+    .chaos-focus-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--chaos-alert);
+    }
+
+    .chaos-focus-banner.is-clear .chaos-focus-label {
+      color: var(--status-sov);
+    }
+
+    .chaos-focus-list {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(0.88rem, 2.6vw, 1.04rem);
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: 0.03em;
+      line-height: 1.45;
+    }
+
+    .chaos-focus-banner.is-clear .chaos-focus-list {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--status-sov);
+      letter-spacing: 0;
+    }
+
+    /* BLOCO 2 — Termômetro IGF e Gráficos SVG */
+    .igf-hero-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .igf-score-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .igf-score-num {
+      font-size: 2.25rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1;
+    }
+
+    .igf-pct-num {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--gold-dark);
+    }
+
+    body.dark-theme .igf-pct-num { color: var(--gold); }
+
+    .igf-band-badge {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 5px 12px;
+      border-radius: 4px;
+      border: 1px solid currentColor;
+    }
+
+    .thermo-track {
+      width: 100%;
+      height: 14px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 12px 0 6px;
+    }
+
+    .thermo-fill {
+      height: 100%;
+      width: 0%;
+      transition: width 0.45s ease, background-color 0.3s ease;
+    }
+
+    .thermo-scale {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .tria-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .tria-grid { grid-template-columns: 1fr; }
+    }
+
+    .tria-box {
+      background: var(--bg-opt);
+      border: 1px solid var(--border-soft);
+      border-radius: 6px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .tria-box-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .tria-count-num {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    /* Comparativo de Evolução (localStorage) no Bloco 2 */
+    .evolution-line {
+      display: none;
+      margin-top: 14px;
+      padding: 10px 14px;
+      background: var(--bg-opt);
+      border: 1px solid var(--border-soft);
+      border-left: 3px solid var(--gold);
+      border-radius: 6px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .evolution-diff {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      margin-left: 6px;
+    }
+
+    /* Rodapé Oficial da Tela + Rodapé Institucional do PDF */
+    .site-footer {
+      margin-top: 44px;
+      background: var(--bg-surface);
+      border-top: 1.5px solid var(--border-light);
+      padding: 28px 20px;
+    }
+
+    .site-footer-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-align: left;
+    }
+
+    .site-footer-brand {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-main);
+    }
+
+    body.dark-theme .site-footer-brand {
+      color: var(--gold);
+    }
+
+    .site-footer-contacts {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      align-items: center;
+    }
+
+    .site-footer-contacts a {
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.18s ease;
+    }
+
+    .site-footer-contacts a:hover {
+      color: var(--gold);
+    }
+
+    .site-footer-copy {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .pdf-institutional-footer {
+      display: none;
+      margin-top: 20px;
+      padding-top: 10px;
+      border-top: 1px solid #111111;
+      text-align: center;
+      font-size: 0.72rem;
+      color: #444444;
+      letter-spacing: 0.04em;
+    }
+
+    /* GRÁFICOS SVG DO LAUDO (RADAR + BARRA EMPILHADA + PRANCHA CLONADA) */
+    .stacked-svg-wrap {
+      margin: 14px 0 14px;
+    }
+
+    .stacked-svg-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .stacked-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 18px;
+      margin-top: 8px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .stacked-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stacked-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .radar-chart-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 14px;
+      background: var(--bg-opt);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      width: 100%;
+    }
+
+    .visual-maps-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .visual-map-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .visual-map-caption {
+      font-family: 'Montserrat', sans-serif;
       font-size: 0.7rem;
       font-weight: 800;
-      box-shadow: var(--shadow-md);
       text-transform: uppercase;
-      letter-spacing: 0.5px;
-      transition: all 0.2s;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      text-align: center;
     }
-    .float-btn:hover { background: var(--gold-bright); border-color: var(--gold-bright); color: #120e0b; }
 
+    @media (max-width: 768px) {
+      .visual-maps-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    #laudoRadarSVG {
+      width: 100%;
+      max-width: 400px;
+      height: auto;
+      display: block;
+    }
+
+    .laudo-prancha-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+      padding: 14px;
+      background: var(--bg-opt);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      width: 100%;
+    }
+
+    #laudoPranchaMount {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+
+    #laudoPranchaMount svg {
+      width: 100%;
+      max-width: 390px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .print-hint-banner {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--gold);
+      background: var(--gold-tint);
+      color: var(--text-main);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    /* BLOCO 3 — Placar Ordenado dos 7 Domínios */
+    .domains-placar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .dom-placar-row {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr auto;
+      gap: 14px;
+      align-items: center;
+      padding: 12px 14px;
+      background: var(--bg-opt);
+      border: 1px solid var(--border-soft);
+      border-left-width: 4px;
+      border-radius: 6px;
+    }
+
+    .dom-placar-row.st-chaos { border-left-color: var(--chaos-alert); }
+    .dom-placar-row.st-inert { border-left-color: var(--status-inert); }
+    .dom-placar-row.st-sov   { border-left-color: var(--status-sov); }
+
+    @media (max-width: 720px) {
+      .dom-placar-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+    }
+
+    .dom-row-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .dom-row-mineral {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .dom-mini-bar-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .dom-mini-track {
+      flex: 1;
+      height: 8px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+      min-width: 80px;
+    }
+
+    .dom-mini-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    .dom-row-score {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--text-main);
+      white-space: nowrap;
+    }
+
+    .dom-row-pct {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      min-width: 38px;
+      text-align: right;
+    }
+
+    .dom-status-pill {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border-radius: 4px;
+      border: 1px solid currentColor;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    /* BLOCO 4 — Raio-X das Cavidades Críticas (Sal = 2) */
+    .critical-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .critical-list li {
+      padding: 10px 12px;
+      background: var(--chaos-bg);
+      border: 1px solid var(--chaos-alert);
+      border-radius: 6px;
+      font-size: 0.86rem;
+      color: var(--text-main);
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .critical-empty {
+      font-size: 0.88rem;
+      color: var(--status-sov);
+      font-weight: 600;
+    }
+
+    /* BLOCO 5 — Alerta de Checagem Cruzada */
+    .contradiction-block {
+      display: none;
+      border: 1.5px solid var(--chaos-alert);
+      border-left: 5px solid var(--chaos-alert);
+      background: var(--chaos-bg);
+    }
+
+    .contradiction-list {
+      list-style: disc;
+      margin-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.86rem;
+      color: var(--text-main);
+    }
+
+    /* Ações do Laudo */
+    .laudo-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    @media (max-width: 600px) {
+      .results-section { padding: 16px; }
+      .laudo-actions .btn { width: 100%; }
+    }
+
+    /* Aviso Visual (Toast) */
     .toast-box {
       position: fixed;
       top: 18px;
       left: 50%;
       transform: translateX(-50%);
-      background: #fef2f2;
+      background: #FFFFFF;
       border: 1.5px solid var(--chaos-alert);
-      color: #991b1b;
+      border-left: 5px solid var(--chaos-alert);
+      color: #991B1B;
       padding: 12px 22px;
-      border-radius: 10px;
-      font-size: 0.9rem;
+      border-radius: 6px;
+      font-size: 0.86rem;
       font-weight: 700;
       z-index: 9999;
       box-shadow: var(--shadow-lg);
       display: none;
       text-align: center;
+      max-width: 92vw;
     }
+
     .toast-box.gold-toast {
-      background: #fefce8;
-      border-color: var(--gold-bright);
-      color: #854d0e;
+      background: #FFFFFF;
+      border-color: var(--gold);
+      border-left-color: var(--gold);
+      color: #111111;
+    }
+
+    /* =====================================================================
+       IMPRESSÃO / EXPORTAÇÃO PDF — SEMPRE FUNDO BRANCO E TEXTO/LINHAS PRETOS
+       ===================================================================== */
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      body,
+      body.dark-theme {
+        background: #FFFFFF !important;
+        color: #111111 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        --bg-page: #FFFFFF;
+        --bg-surface: #FFFFFF;
+        --bg-card: #FFFFFF;
+        --bg-subtle: #F2F2F2;
+        --bg-opt: #FAFAFA;
+        --border-light: #111111;
+        --border-soft: #CCCCCC;
+        --text-main: #111111;
+        --text-muted: #444444;
+        --gold-dark: #111111;
+        --gold: #111111;
+      }
+
+      .hero-section,
+      .intake-card,
+      .workspace-grid,
+      .laudo-actions,
+      .print-hint-banner,
+      .site-footer,
+      .toast-box {
+        display: none !important;
+      }
+      .radar-chart-wrap,
+      .laudo-prancha-wrap {
+        background: #FFFFFF !important;
+        border: 1px solid #CCCCCC !important;
+      }
+
+      .visual-maps-grid {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 16px !important;
+        align-items: center !important;
+      }
+
+      .evolution-line {
+        background: #FFFFFF !important;
+        border: 1px solid #CCCCCC !important;
+        border-left: 3px solid #111111 !important;
+        color: #111111 !important;
+      }
+
+      .container {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      .results-section {
+        display: block !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: #FFFFFF !important;
+      }
+
+      .state-highlight-banner {
+        background: #FFFFFF !important;
+        border: 1.5px solid #111111 !important;
+        border-left: 5px solid #111111 !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .state-banner-title,
+      .state-banner-igf,
+      .state-banner-pct {
+        color: #111111 !important;
+        border-color: #111111 !important;
+      }
+
+      .chaos-focus-banner,
+      .chaos-focus-banner.is-clear {
+        background: #FFFFFF !important;
+        border: 1px solid #111111 !important;
+        border-left: 5px solid #111111 !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .chaos-focus-label,
+      .chaos-focus-list,
+      .chaos-focus-banner.is-clear .chaos-focus-label,
+      .chaos-focus-banner.is-clear .chaos-focus-list {
+        color: #111111 !important;
+      }
+
+      .laudo-block {
+        background: #FFFFFF !important;
+        border: 1px solid #111111 !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .radar-chart-wrap {
+        background: #FFFFFF !important;
+        border: 1px solid #CCCCCC !important;
+      }
+
+      #laudoPranchaMount svg {
+        max-width: 390px !important;
+        --svg-bg: #FFFFFF;
+        --svg-stroke-outer: #111111;
+        --svg-stroke-inner: #111111;
+        --svg-box-fill: #FFFFFF;
+        --svg-symbol: #111111;
+        --svg-orbit: #111111;
+        --svg-label: #111111;
+        --svg-score: #111111;
+        --svg-sub: #444444;
+        --svg-cav-stroke: #111111;
+        --svg-cav-txt: #444444;
+        --svg-gold-accent: #111111;
+        --svg-tri-border: #111111;
+      }
+
+      #laudoPranchaMount #report-svgEtherCircle {
+        fill: #FFFFFF !important;
+      }
+
+      .laudo-block-title,
+      .auth-name,
+      .igf-score-num,
+      .igf-pct-num,
+      .tria-count-num,
+      .dom-row-title,
+      .dom-row-score {
+        color: #111111 !important;
+      }
+
+      .laudo-code {
+        background: #FFFFFF !important;
+        color: #111111 !important;
+        border: 1.5px solid #111111 !important;
+      }
+
+      .dom-placar-row,
+      .tria-box,
+      .critical-list li {
+        background: #FFFFFF !important;
+        color: #111111 !important;
+      }
+
+      .contradiction-block {
+        background: #FFFFFF !important;
+        border: 1.5px solid #111111 !important;
+      }
+
+      .pdf-institutional-footer {
+        display: block !important;
+      }
     }
   </style>
 </head>
-<body id="pageTop">
-<div id="toastMessage" class="toast-box"></div>
+<body id="pageTop" class="mode-student">
+  <div id="toastMessage" class="toast-box" role="status" aria-live="polite"></div>
 
-<section class="hero-section">
-  <div class="theme-toggle-bar">
-    <button class="theme-btn" id="themeToggleBtn" onclick="toggleTheme()">
-      🌙 Modo Escuro
-    </button>
-  </div>
-  <div class="hero-eyebrow">Pontemetria Alquímica • Aferição Comportamental</div>
-  <p>Mapeamento geométrico de telemetria dos 7 Domínios para identificar onde sua energia está vazando e restaurar o comando da sua estrutura.</p>
-</section>
-
-<div class="container">
-  <div class="intake-card" id="intakeForm">
-    <div class="field-group field-name">
-      <label for="consulenteName">Nome Completo do Consulente</label>
-      <input type="text" id="consulenteName" placeholder="Digite o nome completo..." />
-    </div>
-    <div class="field-group field-birth">
-      <label for="consulenteBirth">Data de Nascimento</label>
-      <input type="date" id="consulenteBirth" />
-    </div>
-    <button class="btn btn-secondary" onclick="runSimulation()">Simular Cenário</button>
-    <button class="btn btn-secondary" onclick="resetBoard()">Zerar Prancha</button>
-  </div>
-
-  <div class="workspace-grid">
-    <div class="board-wrapper" id="stickyBoard">
-      <div class="board-header">
-        <span>Prancha Alquímica — Visão da Mesa</span>
-        <span id="progressText">0 / 21 Cavidades</span>
+  <section class="hero-section">
+    <div class="top-controls-bar">
+      <div class="brand-bar-left">
+        <a href="https://pontemetria.org" class="site-brand-wrap" aria-label="Pontemetria">
+          <img src="logo-pontemetria.png" alt="Pontemetria" class="site-logo" onerror="this.style.display='none'" />
+          <span class="site-brand-name">PONTEMETRIA</span>
+        </a>
+        <a href="https://pontemetria.org" class="back-portal-link">← Voltar ao portal</a>
       </div>
 
-      <svg id="pranchaSVG" viewBox="0 0 680 680">
-        <defs>
-          <radialGradient id="gradGold" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#fef9c3" /><stop offset="55%" stop-color="#eab308" /><stop offset="100%" stop-color="#a16207" /></radialGradient>
-          <radialGradient id="gradSilver" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#ffffff" /><stop offset="55%" stop-color="#cbd5e1" /><stop offset="100%" stop-color="#64748b" /></radialGradient>
-          <radialGradient id="gradIron" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#64748b" /><stop offset="50%" stop-color="#334155" /><stop offset="100%" stop-color="#0f172a" /></radialGradient>
-          <radialGradient id="gradEmptyLight" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#f8f6f2" /><stop offset="100%" stop-color="#ebe4d5" /></radialGradient>
-          <radialGradient id="gradEmptyDark" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#0d0a08" /><stop offset="100%" stop-color="#1c1510" /></radialGradient>
-          <radialGradient id="gradEtherLight" cx="45%" cy="40%" r="65%"><stop offset="0%" stop-color="#ffffff" /><stop offset="65%" stop-color="#faf6ed" /><stop offset="100%" stop-color="#efe7d6" /></radialGradient>
-          <radialGradient id="gradEtherDark" cx="45%" cy="40%" r="65%"><stop offset="0%" stop-color="#2e2318" /><stop offset="65%" stop-color="#17110c" /><stop offset="100%" stop-color="#0a0806" /></radialGradient>
-        </defs>
-
-        <rect id="svgOuterRect" x="10" y="10" width="660" height="660" rx="14" fill="var(--svg-bg)" stroke="var(--svg-stroke-outer)" stroke-width="3" />
-        <rect x="26" y="26" width="628" height="628" rx="8" fill="none" stroke="var(--svg-stroke-inner)" stroke-width="1.5" />
-
-        <!-- 4 Elementos nos Cantos -->
-        <g transform="translate(42, 42)"><rect width="54" height="54" rx="6" fill="var(--svg-box-fill)" stroke="var(--border-gold)" stroke-width="2" /><polygon points="27,11 43,40 11,40" fill="none" stroke="var(--svg-symbol)" stroke-width="2.2" /><line x1="15" y1="26" x2="39" y2="26" stroke="var(--svg-symbol)" stroke-width="2.2" /></g>
-        <g transform="translate(584, 42)"><rect width="54" height="54" rx="6" fill="var(--svg-box-fill)" stroke="var(--border-gold)" stroke-width="2" /><polygon points="27,11 43,40 11,40" fill="none" stroke="var(--svg-symbol)" stroke-width="2.2" /></g>
-        <g transform="translate(42, 584)"><rect width="54" height="54" rx="6" fill="var(--svg-box-fill)" stroke="var(--border-gold)" stroke-width="2" /><polygon points="27,43 43,14 11,14" fill="none" stroke="var(--svg-symbol)" stroke-width="2.2" /></g>
-        <g transform="translate(584, 584)"><rect width="54" height="54" rx="6" fill="var(--svg-box-fill)" stroke="var(--border-gold)" stroke-width="2" /><polygon points="27,43 43,14 11,14" fill="none" stroke="var(--svg-symbol)" stroke-width="2.2" /><line x1="15" y1="28" x2="39" y2="28" stroke="var(--svg-symbol)" stroke-width="2.2" /></g>
-
-        <!-- Núcleo Central (5º Elemento / Éter) -->
-        <circle id="svgEtherCircle" cx="340" cy="315" r="56" fill="url(#gradEtherLight)" stroke="var(--border-gold)" stroke-width="2.4" />
-        <circle cx="340" cy="315" r="49" fill="none" stroke="var(--border-gold)" stroke-width="0.9" stroke-dasharray="3,3" />
-        <polygon points="340,270 379,337 301,337" fill="none" stroke="var(--gold-bright)" stroke-width="0.8" opacity="0.28" />
-        <polygon points="340,360 379,293 301,293" fill="none" stroke="var(--gold-bright)" stroke-width="0.8" opacity="0.28" />
-        <text x="340" y="291" fill="var(--gold)" font-size="9" font-weight="bold" text-anchor="middle" letter-spacing="1.4">IGF TOTAL</text>
-        <text id="centerScoreText" x="340" y="318" fill="var(--svg-score)" font-size="21" font-weight="800" text-anchor="middle">0/42</text>
-        <text id="centerPercentText" x="340" y="339" fill="var(--svg-sub)" font-size="11.5" font-weight="bold" text-anchor="middle">0%</text>
-
-        <g id="orbitLayer"></g>
-
-        <!-- 3 Receptáculos Inferiores (Tria Prima) -->
-        <g transform="translate(210, 610)"><circle cx="0" cy="0" r="28" fill="var(--svg-box-fill)" stroke="var(--border-gold)" stroke-width="2" /><polygon points="0,-15 10,2 -10,2" fill="none" stroke="var(--gold)" stroke-width="1.6" /><line x1="0" y1="2" x2="0" y2="15" stroke="var(--gold)" stroke-width="1.6" /><line x1="-6" y1="8.5" x2="6" y2="8.5" stroke="var(--gold)" stroke-width="1.6" /></g>
-        <g transform="translate(340, 610)"><circle cx="0" cy="0" r="28" fill="var(--svg-box-fill)" stroke="var(--silver)" stroke-width="2" /><circle cx="0" cy="-3" r="7" fill="none" stroke="var(--silver)" stroke-width="1.6" /><path d="M -7,-12 A 7,7 0 0,0 7,-12" fill="none" stroke="var(--silver)" stroke-width="1.6" /><line x1="0" y1="4" x2="0" y2="16" stroke="var(--silver)" stroke-width="1.6" /><line x1="-6" y1="10.5" x2="6" y2="10.5" stroke="var(--silver)" stroke-width="1.6" /></g>
-        <g transform="translate(470, 610)"><circle cx="0" cy="0" r="28" fill="var(--svg-box-fill)" stroke="#64748b" stroke-width="2" /><circle cx="0" cy="0" r="11" fill="none" stroke="#64748b" stroke-width="1.6" /><line x1="-11" y1="0" x2="11" y2="0" stroke="#64748b" stroke-width="1.6" /></g>
-      </svg>
-
-      <div class="legend-bar">
-        <div class="legend-item"><span class="dot-gold"></span> Dourada: Raro (0)</div>
-        <div class="legend-item"><span class="dot-silver"></span> Prateada: Às Vezes (1)</div>
-        <div class="legend-item"><span class="dot-iron"></span> Ferro Escuro: Sempre (2)</div>
-      </div>
-    </div>
-
-    <div>
-      <div id="questionsContainer"></div>
-      <div style="text-align: center; margin-top: 22px;" id="pageBottom">
-        <button class="btn btn-pulse" style="padding: 16px 36px; font-size: 1.02rem; width: 100%;" onclick="generateReport()">
-          Revelar Raio-X da Prancha
+      <div class="top-controls-right">
+        <button type="button" class="theme-btn" id="themeToggleBtn" onclick="toggleTheme()">
+          🌙 Modo Escuro
         </button>
+        <div class="mode-switch" role="group" aria-label="Modo de exibição">
+          <button type="button" id="btnModeStudent" class="mode-btn active" onclick="setAppMode('student')">Aluno</button>
+          <button type="button" id="btnModeOperator" class="mode-btn" onclick="setAppMode('operator')">Operador</button>
+        </div>
       </div>
     </div>
-  </div>
 
-  <div class="results-section" id="resultsSection">
-    <div class="pain-hero-card" id="painCard">
-      <div class="pain-tag" id="painTag">🎯 ONDE ESTÁ ACUSANDO A DOR PRINCIPAL</div>
-      <div class="pain-title" id="painTitle"></div>
-      <div class="pain-sub" id="painSub"></div>
+    <div class="hero-eyebrow">Pontemetria Alquímica • Protocolo PO-1217</div>
+    <h1>Aferição do Corpo Soberano</h1>
+    <p>Mapeamento geométrico de telemetria dos 7 Domínios e 21 Cavidades no Aqui e Agora.</p>
+  </section>
+
+  <div class="container">
+    <div class="intake-card" id="intakeForm">
+      <div class="field-group field-name">
+        <label for="consulenteName">Nome Completo</label>
+        <input type="text" id="consulenteName" placeholder="Digite o nome completo..." />
+      </div>
+      <div class="field-group field-birth">
+        <label for="consulenteBirth">Data de Nascimento</label>
+        <input type="date" id="consulenteBirth" />
+      </div>
+      <div class="intake-actions">
+        <button type="button" class="btn btn-secondary operator-only" onclick="runSimulation()">Simular Leitura</button>
+        <button type="button" class="btn btn-secondary" onclick="resetBoard()">Zerar Prancha</button>
+      </div>
     </div>
 
-    <div class="results-grid-desktop">
-      <div class="thermo-card">
-        <div class="thermo-header">
+    <div class="workspace-grid">
+      <!-- COLUNA ESQUERDA: PRANCHA ALQUÍMICA FIXA (GEOMETRIA 100% INTACTA) -->
+      <div class="board-wrapper" id="stickyBoard">
+        <div class="board-header">
+          <span>Prancha Alquímica — Visão da Mesa</span>
+          <span id="progressText" class="tabular-nums">0 / 21 Cavidades</span>
+        </div>
+
+        <svg id="pranchaSVG" viewBox="0 0 680 680">
+          <defs>
+            <radialGradient id="gradGold" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#fef9c3" /><stop offset="55%" stop-color="#eab308" /><stop offset="100%" stop-color="#a16207" /></radialGradient>
+            <radialGradient id="gradSilver" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#ffffff" /><stop offset="55%" stop-color="#cbd5e1" /><stop offset="100%" stop-color="#64748b" /></radialGradient>
+            <radialGradient id="gradIron" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#64748b" /><stop offset="50%" stop-color="#334155" /><stop offset="100%" stop-color="#0f172a" /></radialGradient>
+            <radialGradient id="gradEmptyLight" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFFFFF" /><stop offset="100%" stop-color="#F2EFE9" /></radialGradient>
+            <radialGradient id="gradEmptyDark" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#0A0A0A" /><stop offset="100%" stop-color="#1C1C1C" /></radialGradient>
+            <radialGradient id="gradEtherLight" cx="45%" cy="40%" r="65%"><stop offset="0%" stop-color="#FFFFFF" /><stop offset="65%" stop-color="#FAF9F6" /><stop offset="100%" stop-color="#EFECE6" /></radialGradient>
+            <radialGradient id="gradEtherDark" cx="45%" cy="40%" r="65%"><stop offset="0%" stop-color="#221E16" /><stop offset="65%" stop-color="#141414" /><stop offset="100%" stop-color="#0A0A0A" /></radialGradient>
+          </defs>
+
+          <rect id="svgOuterRect" x="10" y="10" width="660" height="660" rx="14" fill="var(--svg-bg)" stroke="var(--svg-stroke-outer)" stroke-width="3" />
+          <rect x="26" y="26" width="628" height="628" rx="8" fill="none" stroke="var(--svg-stroke-inner)" stroke-width="1.5" />
+
+          <!-- 4 Elementos nos Cantos -->
+          <g transform="translate(42, 42)"><rect width="54" height="54" rx="6" fill="var(--svg-box-fill)" stroke="var(--svg-gold-accent)" stroke-width="2" /><polygon points="27,11 43,40 11,40" fill="none" stroke="var(--svg-symbol)" stroke-width="2.2" /><line x1="15" y1="26" x2="39" y2="26" stroke="var(--svg-symbol)" stroke-width="2.2" /></g>
+          <g transform="translate(584, 42)"><rect width="54" height="54" rx="6" fill="var(--svg-box-fill)" stroke="var(--svg-gold-accent)" stroke-width="2" /><polygon points="27,11 43,40 11,40" fill="none" stroke="var(--svg-symbol)" stroke-width="2.2" /></g>
+          <g transform="translate(42, 584)"><rect width="54" height="54" rx="6" fill="var(--svg-box-fill)" stroke="var(--svg-gold-accent)" stroke-width="2" /><polygon points="27,43 43,14 11,14" fill="none" stroke="var(--svg-symbol)" stroke-width="2.2" /></g>
+          <g transform="translate(584, 584)"><rect width="54" height="54" rx="6" fill="var(--svg-box-fill)" stroke="var(--svg-gold-accent)" stroke-width="2" /><polygon points="27,43 43,14 11,14" fill="none" stroke="var(--svg-symbol)" stroke-width="2.2" /><line x1="15" y1="28" x2="39" y2="28" stroke="var(--svg-symbol)" stroke-width="2.2" /></g>
+
+          <!-- Núcleo Central (5º Elemento / Éter) -->
+          <circle id="svgEtherCircle" cx="340" cy="315" r="56" fill="url(#gradEtherLight)" stroke="var(--svg-gold-accent)" stroke-width="2.4" />
+          <circle cx="340" cy="315" r="49" fill="none" stroke="var(--svg-gold-accent)" stroke-width="0.9" stroke-dasharray="3,3" />
+          <polygon points="340,270 379,337 301,337" fill="none" stroke="var(--gold)" stroke-width="0.8" opacity="0.35" />
+          <polygon points="340,360 379,293 301,293" fill="none" stroke="var(--gold)" stroke-width="0.8" opacity="0.35" />
+          <text x="340" y="291" fill="var(--svg-label)" font-size="9" font-weight="800" text-anchor="middle" letter-spacing="1.4">IGF TOTAL</text>
+          <text id="centerScoreText" x="340" y="318" fill="var(--svg-score)" font-size="21" font-weight="800" text-anchor="middle">0/42</text>
+          <text id="centerPercentText" x="340" y="339" fill="var(--svg-sub)" font-size="11.5" font-weight="700" text-anchor="middle">0%</text>
+
+          <g id="orbitLayer"></g>
+
+          <!-- 3 Receptáculos Inferiores (Tria Prima) -->
+          <g transform="translate(210, 610)"><circle cx="0" cy="0" r="28" fill="var(--svg-box-fill)" stroke="var(--svg-tri-border)" stroke-width="2" /><polygon points="0,-15 10,2 -10,2" fill="none" stroke="var(--svg-symbol)" stroke-width="1.6" /><line x1="0" y1="2" x2="0" y2="15" stroke="var(--svg-symbol)" stroke-width="1.6" /><line x1="-6" y1="8.5" x2="6" y2="8.5" stroke="var(--svg-symbol)" stroke-width="1.6" /></g>
+          <g transform="translate(340, 610)"><circle cx="0" cy="0" r="28" fill="var(--svg-box-fill)" stroke="var(--svg-tri-border)" stroke-width="2" /><circle cx="0" cy="-3" r="7" fill="none" stroke="var(--svg-symbol)" stroke-width="1.6" /><path d="M -7,-12 A 7,7 0 0,0 7,-12" fill="none" stroke="var(--svg-symbol)" stroke-width="1.6" /><line x1="0" y1="4" x2="0" y2="16" stroke="var(--svg-symbol)" stroke-width="1.6" /><line x1="-6" y1="10.5" x2="6" y2="10.5" stroke="var(--svg-symbol)" stroke-width="1.6" /></g>
+          <g transform="translate(470, 610)"><circle cx="0" cy="0" r="28" fill="var(--svg-box-fill)" stroke="var(--svg-tri-border)" stroke-width="2" /><circle cx="0" cy="0" r="11" fill="none" stroke="var(--svg-symbol)" stroke-width="1.6" /><line x1="-11" y1="0" x2="11" y2="0" stroke="var(--svg-symbol)" stroke-width="1.6" /></g>
+        </svg>
+
+        <div class="legend-bar">
+          <div class="legend-item"><span class="dot-gold"></span> Enxofre: Raro (0)</div>
+          <div class="legend-item"><span class="dot-silver"></span> Mercúrio: Às Vezes (1)</div>
+          <div class="legend-item"><span class="dot-iron"></span> Sal: Sempre (2)</div>
+        </div>
+      </div>
+
+      <!-- COLUNA DIREITA: 21 PERGUNTAS COM SUBTÍTULOS -->
+      <div>
+        <div id="questionsContainer"></div>
+        <div style="text-align: center; margin-top: 22px;" id="pageBottom">
+          <button type="button" class="btn btn-pulse" style="padding: 16px 36px; height: auto; font-size: 0.94rem; width: 100%;" onclick="generateReport()">
+            Gerar Laudo Técnico da Prancha
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         PAINEL DE RESULTADO — LAUDO TÉCNICO LIMPO
+         =================================================================== -->
+    <section class="results-section" id="resultsSection" aria-label="Laudo Técnico da Aferição">
+
+      <!-- BLOCO 1 — Autenticidade -->
+      <div class="laudo-block" id="blockAuth">
+        <div class="laudo-block-title">Bloco 1 — Autenticidade da Aferição</div>
+        <div class="auth-header-grid">
           <div>
-            <span style="font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.9px; color: var(--text-muted); display: block;">Índice de Drenagem Global (Quanto menor no retorno, maior a Soberania)</span>
-            <span class="thermo-pct" id="thermoPct">0%</span>
+            <div class="auth-name" id="laudoName">—</div>
+            <div class="auth-meta">
+              <span id="laudoBirth">Nascimento: —</span>
+              <span id="laudoDateTime">Data/Hora: —</span>
+            </div>
           </div>
-          <span class="thermo-band" id="thermoBand">SOBERANIA CONSOLIDADA</span>
+          <div class="laudo-code tabular-nums" id="laudoCode">PA-000000-00-XXXX</div>
         </div>
-        <div class="thermo-bar-bg">
-          <div class="thermo-bar-fill" id="thermoBarFill"></div>
-        </div>
-        <div class="thermo-arg" id="thermoArg"></div>
-        <div class="thermo-meta" id="thermoMeta"></div>
       </div>
 
-      <div class="synthesis-card">
-        <h4>🧠 Síntese Dinâmica do Resultado (Cruzamento Real)</h4>
-        <div class="synthesis-text" id="synthesisText"></div>
-        <div class="duality-box" id="dualityBox" style="display:none;"></div>
+      <!-- DESTAQUE DO ESTADO PRINCIPAL NO TOPO DO LAUDO -->
+      <div class="state-highlight-banner" id="laudoStateBanner">
+        <div>
+          <div class="state-banner-label">Estado Geral da Estrutura</div>
+          <div class="state-banner-title" id="laudoStateTitle">—</div>
+        </div>
+        <div class="state-banner-metrics tabular-nums">
+          <span class="state-banner-igf" id="laudoBannerIGF">0/42</span>
+          <span class="state-banner-pct" id="laudoBannerPct">0%</span>
+        </div>
       </div>
-    </div>
 
-    <div class="summary-panel">
-      <h4>Mapa dos 7 Domínios (0–2 Soberania | 3–4 Inerte | 5–6 Caos)</h4>
-      <ul class="clean-list" id="cleanDomainsList"></ul>
-    </div>
+      <!-- FAIXA DE DESTAQUE DOS DOMÍNIOS EM CAOS (FOCO DE DIREÇÃO) -->
+      <div class="chaos-focus-banner" id="laudoChaosFocusBanner">
+        <div class="chaos-focus-label" id="laudoChaosFocusLabel">FOCO DE DIREÇÃO</div>
+        <div class="chaos-focus-list tabular-nums" id="laudoChaosFocusList">—</div>
+      </div>
 
-    <div class="confirm-card">
-      <h4>🎙️ Ancoragem de Realidade (3 Perguntas Anti-Evasão — Sem Spoiler do Remédio)</h4>
-      <div class="confirm-guide" id="dynamicConfirmQuestions"></div>
-      <textarea id="sessionNotes" rows="3" placeholder="Anote aqui o fato real, a reação e o que já falhou (vai direto para o Caderno IA calibrar o remédio)..."></textarea>
-    </div>
+      <!-- BLOCO 2 — Termômetro Visual do IGF e Distribuição das 21 Cavidades -->
+      <div class="laudo-block" id="blockIGF">
+        <div class="laudo-block-title">Bloco 2 — Termômetro do IGF e Distribuição das 21 Cavidades</div>
+        <div class="igf-hero-row">
+          <div class="igf-score-wrap tabular-nums">
+            <span class="igf-score-num" id="laudoIGFScore">0/42</span>
+            <span class="igf-pct-num" id="laudoIGFPct">0%</span>
+          </div>
+          <span class="igf-band-badge" id="laudoIGFBand">—</span>
+        </div>
 
-    <div class="final-copy-bar">
-      <button class="btn" id="copyBtn" style="padding: 16px 34px; font-size: 0.98rem;" onclick="copyUnifiedReport()">
-        Copiar Raio-X + Confirmação para Caderno IA
-      </button>
-    </div>
+        <div class="thermo-track">
+          <div class="thermo-fill" id="laudoThermoFill"></div>
+        </div>
+        <div class="thermo-scale tabular-nums">
+          <span>0–24% (0–10 pts): Soberania Ativa</span>
+          <span>25–50% (11–21 pts): Inércia Morna</span>
+          <span>51–100% (22–42 pts): Caos Global</span>
+        </div>
+          <span class="igf-band-badge" id="laudoIGFBand">—</span>
+        </div>
+
+        <div class="thermo-track">
+          <div class="thermo-fill" id="laudoThermoFill"></div>
+        </div>
+        <div class="thermo-scale tabular-nums">
+          <span>0–14 pts: Soberania Ativa</span>
+          <span>15–28 pts: Inércia Morna</span>
+          <span>29–42 pts: Caos Global</span>
+        </div>
+
+        <!-- Gráfico SVG: Barra Horizontal Empilhada (100%) -->
+        <div class="stacked-svg-wrap">
+          <svg id="laudoStackedSVG" viewBox="0 0 600 38" role="img" aria-label="Proporção das 21 cavidades por estado"></svg>
+          <div class="stacked-legend tabular-nums" id="laudoStackedLegend"></div>
+        </div>
+
+        <div class="tria-grid tabular-nums">
+          <div class="tria-box">
+            <span class="tria-box-label">Soberania (0)</span>
+            <span class="tria-count-num" id="countSoberania">0 / 21</span>
+          </div>
+          <div class="tria-box">
+            <span class="tria-box-label">Inércia (1)</span>
+            <span class="tria-count-num" id="countInercia">0 / 21</span>
+          </div>
+          <div class="tria-box">
+            <span class="tria-box-label">Caos (2)</span>
+            <span class="tria-count-num" id="countCaos">0 / 21</span>
+          </div>
+        </div>
+
+        <div id="laudoEvolutionLine" class="evolution-line tabular-nums"></div>
+      </div>
+
+      <!-- BLOCO 3 — Placar Ordenado dos 7 Domínios (Largura Total) -->
+      <div class="laudo-block" id="blockDomains">
+        <div class="laudo-block-title">Bloco 3 — Placar Ordenado dos 7 Domínios (Maior Caos → Maior Soberania)</div>
+        <div class="domains-placar-list" id="laudoDomainsList"></div>
+      </div>
+
+      <!-- GRADE DUPLA: PRANCHA ALQUÍMICA PREENCHIDA (ESQUERDA) + MAPA RADAR (DIREITA) -->
+      <div class="laudo-block" id="blockPranchaFilled">
+        <div class="laudo-block-title">Registro Geométrico — Prancha Alquímica Preenchida &amp; Mapa Radar</div>
+        <div class="visual-maps-grid">
+          <div class="visual-map-col">
+            <span class="visual-map-caption">Prancha Alquímica Preenchida</span>
+            <div class="laudo-prancha-wrap">
+              <div id="laudoPranchaMount"></div>
+            </div>
+          </div>
+          <div class="visual-map-col">
+            <span class="visual-map-caption">Mapa Radar dos 7 Domínios</span>
+            <div class="radar-chart-wrap" style="flex: 1; justify-content: center;">
+              <svg id="laudoRadarSVG" viewBox="0 0 460 360" role="img" aria-label="Gráfico de Radar Heptagonal dos 7 Domínios"></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BLOCO 4 — Raio-X das Cavidades Críticas (Nota 2 — Caos) -->
+      <div class="laudo-block" id="blockCritical">
+        <div class="laudo-block-title">Bloco 4 — Raio-X das Cavidades Críticas (Nota Máxima = 2 • Caos)</div>
+        <div id="laudoCriticalContent"></div>
+      </div>
+
+      <!-- BLOCO 5 — Alerta de Checagem Cruzada (Apenas se houver contradição) -->
+      <div class="laudo-block contradiction-block" id="blockContradictions">
+        <div class="laudo-block-title" style="color: var(--chaos-alert);">Bloco 5 — Alerta de Checagem Cruzada</div>
+        <ul class="contradiction-list" id="laudoContradictionsList"></ul>
+      </div>
+
+      <!-- Botões de Ação do Laudo -->
+      <div class="laudo-actions">
+        <button type="button" class="btn" onclick="handlePrintPDF()">Baixar / Imprimir PDF</button>
+        <button type="button" class="btn btn-secondary" id="copySummaryBtn" onclick="copyCleanScoreboard()">Copiar Placar</button>
+        <button type="button" class="btn btn-secondary operator-only" id="copyOperatorBtn" onclick="copyOperatorTelemetry()">Copiar Registro Técnico (Operador)</button>
+      </div>
+      <div id="printHintBanner" class="print-hint-banner" role="status" aria-live="polite">
+        Se a janela de impressão não abrir no modo Preview, salve o arquivo .html no computador ou pressione Ctrl+P.
+      </div>
+
+      <!-- Rodapé Institucional exclusivo para Impressão / PDF -->
+      <div class="pdf-institutional-footer">
+        pontemetria.org • Pontemetria Alquímica (Registro PO-1217) • © 2026 Jeferson Pontes
+      </div>
+    </section>
   </div>
-</div>
 
-<div class="nav-floats">
-  <button class="float-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">↑ Topo</button>
-  <button class="float-btn" onclick="document.getElementById('pageBottom').scrollIntoView({behavior: 'smooth'})">↓ Fim</button>
-</div>
+  <!-- Rodapé Oficial da Tela (Oculto no PDF) -->
+  <footer class="site-footer" aria-label="Rodapé Institucional">
+    <div class="site-footer-inner">
+      <div class="site-footer-brand">PONTEMETRIA ALQUÍMICA</div>
+      <div class="site-footer-contacts">
+        <a href="mailto:pontlog@gmail.com">pontlog@gmail.com</a>
+        <span aria-hidden="true">|</span>
+        <a href="https://wa.me/5521979730895" target="_blank" rel="noopener noreferrer">WhatsApp: (21) 97973-0895</a>
+      </div>
+      <p class="site-footer-copy">
+        © 2026 Pontemetria Alquímica. Todos os direitos reservados a Jeferson de Souza Pontes Junior (Lei nº 9.610/98). Protocolo PO-1217.
+      </p>
+    </div>
+  </footer>
 
-<script>
-  const SVG_NS = "http:" + "//www.w3.org/2000/svg";
+  <script>
+    const SVG_NS = "http://www.w3.org/2000/svg";
 
-  function showToast(msg, isGold = false) {
-    const toast = document.getElementById('toastMessage');
-    toast.textContent = msg;
-    toast.className = isGold ? 'toast-box gold-toast' : 'toast-box';
-    toast.style.display = 'block';
-    clearTimeout(toast._timer);
-    toast._timer = setTimeout(() => {
-      toast.style.display = 'none';
-    }, 3200);
-  }
+    const domainsData = [
+      {
+        id: 1, shortName: "CABEÇA", name: "1. Cabeça", subtitle: "Direção e Filtro", mineral: "Quartzo Transparente",
+        questions: [
+          { id: 1, text: "1. Você trava e pensa demais antes de agir?", hint: "Ficar analisando todos os cenários possíveis e acabar adiando o que precisa ser feito." },
+          { id: 2, text: "2. Você se arrepende das escolhas que faz?", hint: "Tomar uma decisão e logo depois ficar duvidando ou se culpando pelo caminho escolhido." },
+          { id: 3, text: "3. Sua mente fica confusa em momentos importantes?", hint: "Sentir um 'branco' ou embaralhamento mental justamente na hora de resolver algo decisivo." }
+        ]
+      },
+      {
+        id: 2, shortName: "PÉS", name: "2. Pés", subtitle: "Execução e Retenção", mineral: "Citrino",
+        questions: [
+          { id: 4, text: "4. Você trabalha muito e sente que não avança?", hint: "Terminar o dia exausto de tanto fazer esforço, mas sentir que a vida não sai do lugar." },
+          { id: 5, text: "5. Você começa projetos e não consegue finalizar?", hint: "Iniciar planos, hábitos ou tarefas com empolgação, mas abandonar no meio do caminho." },
+          { id: 6, text: "6. Seu dinheiro entra, mas some sem você ver?", hint: "Perceber que os recursos chegam até você, mas escorrem rápido sem construir reserva." }
+        ]
+      },
+      {
+        id: 3, shortName: "PULMÕES", name: "3. Pulmões", subtitle: "Fronteira e Vitalidade", mineral: "Jaspe Vermelho",
+        questions: [
+          { id: 7, text: "7. Você vive em estado de alerta e desconfiança?", hint: "Estar sempre armado, esperando que alguém vá te prejudicar, trair ou tirar vantagem." },
+          { id: 8, text: "8. Você acha difícil confiar nas intenções das pessoas?", hint: "Duvidar até de gestos simples na família, nas relações ou no trabalho, sempre buscando segunda intenção." },
+          { id: 9, text: "9. Você sente ansiedade ou aperto no peito sem motivo?", hint: "Sentir uma angústia física ou peso na respiração mesmo quando não há nenhum problema acontecendo." }
+        ]
+      },
+      {
+        id: 4, shortName: "GARGANTA", name: "4. Garganta", subtitle: "Palavra e Limite", mineral: "Quartzo Azul",
+        questions: [
+          { id: 10, text: "10. Você entra em conflitos e discussões facilmente?", hint: "Comprar brigas por detalhes, perder a paciência rápido ou cair em provocações verbais." },
+          { id: 11, text: "11. Você sente que fala, mas ninguém te ouve?", hint: "Sentir que precisa repetir as coisas várias vezes dentro de casa ou no trabalho para ser levado a sério." },
+          { id: 12, text: "12. Você fala as coisas por impulso e se arrepende?", hint: "Soltar palavras duras ou promessas no calor do momento e sentir peso na consciência logo depois." }
+        ]
+      },
+      {
+        id: 5, shortName: "CORAÇÃO", name: "5. Coração", subtitle: "Autonomia Emocional", mineral: "Quartzo Verde",
+        questions: [
+          { id: 13, text: "13. Você se apega e se dependura nas pessoas rápido demais?", hint: "Criar expectativas altas logo no início ou colocar sua felicidade nas mãos de outra pessoa." },
+          { id: 14, text: "14. Você sofre intensamente e não consegue desapegar?", hint: "Ficar preso a términos, rejeições ou frustrações afetivas por muito tempo sem conseguir virar a página." },
+          { id: 15, text: "15. Suas emoções mudam de extremo do nada?", hint: "Ir da alegria total para a irritação ou tristeza profunda em questão de minutos por pequenos gatilhos." }
+        ]
+      },
+      {
+        id: 6, shortName: "VENTRE", name: "6. Ventre", subtitle: "Impulso e Contenção", mineral: "Cornalina",
+        questions: [
+          { id: 16, text: "16. Você age puramente por impulso cego?", hint: "Fazer coisas no calor da emoção sem medir consequências (decidir na pressa, explodir ou agir no automático)." },
+          { id: 17, text: "17. Você gasta e consome para tapar um vazio emocional?", hint: "Comprar coisas sem precisar, comer demais ou buscar distrações para aliviar tédio, carência ou estresse." },
+          { id: 18, text: "18. Você busca o prazer imediato mesmo sabendo que vai se prejudicar?", hint: "Escolher o alívio ou a recompensa de agora mesmo sabendo que isso vai sabotar sua saúde, caixa ou relação depois." }
+        ]
+      },
+      {
+        id: 7, shortName: "ESQUELETO", name: "7. Esqueleto", subtitle: "Estrutura e Corte", mineral: "Turmalina Negra",
+        questions: [
+          { id: 19, text: "19. Você arrasta e mantém situações que já morreram?", hint: "Continuar em relacionamentos, amizades, hábitos ou compromissos que já acabaram por dentro há muito tempo." },
+          { id: 20, text: "20. Você guarda mágoas e ressentimentos do passado?", hint: "Carregar rancor ou lembranças de ofensas antigas que pesam nas suas costas e travam o seu presente." },
+          { id: 21, text: "21. Você aceita migalhas afetivas apenas para não ficar só?", hint: "Se contentar com o mínimo de atenção, respeito ou retorno apenas pelo medo da solidão ou da mudança." }
+        ]
+      }
+    ];
 
-  const domainsData = [
-    {
-      id: 1, shortName: "CABEÇA", name: "1. Cabeça", subtitle: "Direção e Filtro",
-      questions: [
-        { id: 1, text: "1. Você trava e pensa demais antes de agir?", hint: "Ficar analisando todos os cenários possíveis e acabar adiando o que precisa ser feito." },
-        { id: 2, text: "2. Você se arrepende das escolhas que faz?", hint: "Tomar uma decisão e logo depois ficar duvidando ou se culpando pelo caminho escolhido." },
-        { id: 3, text: "3. Sua mente fica confusa em momentos importantes?", hint: "Sentir um 'branco' ou embaralhamento mental justamente na hora de resolver algo decisivo." }
-      ]
-    },
-    {
-      id: 2, shortName: "PÉS", name: "2. Pés", subtitle: "Execução e Retenção",
-      questions: [
-        { id: 4, text: "4. Você trabalha muito e sente que não avança?", hint: "Terminar o dia exausto de tanto fazer esforço, mas sentir que a vida não sai do lugar." },
-        { id: 5, text: "5. Você começa projetos e não consegue finalizar?", hint: "Iniciar planos, hábitos ou tarefas com empolgação, mas abandonar no meio do caminho." },
-        { id: 6, text: "6. Seu dinheiro entra, mas some sem você ver?", hint: "Perceber que os recursos chegam até você, mas escorrem rápido sem construir reserva." }
-      ]
-    },
-    {
-      id: 3, shortName: "PULMÕES", name: "3. Pulmões", subtitle: "Fronteira e Vitalidade",
-      questions: [
-        { id: 7, text: "7. Você vive em estado de alerta e desconfiança?", hint: "Estar sempre armado, esperando que alguém vá te prejudicar, trair ou tirar vantagem." },
-        { id: 8, text: "8. Você acha difícil confiar nas intenções das pessoas?", hint: "Duvidar até de gestos simples na família, nas relações ou no trabalho, sempre buscando segunda intenção." },
-        { id: 9, text: "9. Você sente ansiedade ou aperto no peito sem motivo?", hint: "Sentir uma angústia física ou peso na respiração mesmo quando não há nenhum problema acontecendo." }
-      ]
-    },
-    {
-      id: 4, shortName: "GARGANTA", name: "4. Garganta", subtitle: "Palavra e Limite",
-      questions: [
-        { id: 10, text: "10. Você entra em conflitos e discussões facilmente?", hint: "Comprar brigas por detalhes, perder a paciência rápido ou cair em provocações verbais." },
-        { id: 11, text: "11. Você sente que fala, mas ninguém te ouve?", hint: "Sentir que precisa repetir as coisas várias vezes dentro de casa ou no trabalho para ser levado a sério." },
-        { id: 12, text: "12. Você fala as coisas por impulso e se arrepende?", hint: "Soltar palavras duras ou promessas no calor do momento e sentir peso na consciência logo depois." }
-      ]
-    },
-    {
-      id: 5, shortName: "CORAÇÃO", name: "5. Coração", subtitle: "Autonomia Emocional",
-      questions: [
-        { id: 13, text: "13. Você se apega e se dependura nas pessoas rápido demais?", hint: "Criar expectativas altas logo no início ou colocar sua felicidade nas mãos de outra pessoa." },
-        { id: 14, text: "14. Você sofre intensamente e não consegue desapegar?", hint: "Ficar preso a términos, rejeições ou frustrações afetivas por muito tempo sem conseguir virar a página." },
-        { id: 15, text: "15. Suas emoções mudam de extremo do nada?", hint: "Ir da alegria total para a irritação ou tristeza profunda em questão de minutos por pequenos gatilhos." }
-      ]
-    },
-    {
-      id: 6, shortName: "VENTRE", name: "6. Ventre", subtitle: "Impulso e Contenção",
-      questions: [
-        { id: 16, text: "16. Você age puramente por impulso cego?", hint: "Fazer coisas no calor da emoção sem medir consequências (decidir na pressa, explodir ou agir no automático)." },
-        { id: 17, text: "17. Você gasta e consome para tapar um vazio emocional?", hint: "Comprar coisas sem precisar, comer demais ou buscar distrações para aliviar tédio, carência ou estresse." },
-        { id: 18, text: "18. Você busca o prazer imediato mesmo sabendo que vai se prejudicar?", hint: "Escolher o alívio ou a recompensa de agora mesmo sabendo que isso vai sabotar sua saúde, caixa ou relação depois." }
-      ]
-    },
-    {
-      id: 7, shortName: "ESQUELETO", name: "7. Esqueleto", subtitle: "Estrutura e Corte",
-      questions: [
-        { id: 19, text: "19. Você arrasta e mantém situações que já morreram?", hint: "Continuar em relacionamentos, amizades, hábitos ou compromissos que já acabaram por dentro há muito tempo." },
-        { id: 20, text: "20. Você guarda mágoas e ressentimentos do passado?", hint: "Carregar rancor ou lembranças de ofensas antigas que pesam nas suas costas e travam o seu presente." },
-        { id: 21, text: "21. Você aceita migalhas afetivas apenas para não ficar só?", hint: "Se contentar com o mínimo de atenção, respeito ou retorno apenas pelo medo da solidão ou da mudança." }
-      ]
-    }
-  ];
+    let answers = {};
+    let audioCtx = null;
+    let lastReport = null;
 
-  let answers = {};
-  let audioCtx = null;
-  let lastCalcData = null;
-
-  function isDarkMode() {
-    return document.body.classList.contains('dark-theme');
-  }
-
-  function toggleTheme() {
-    document.body.classList.toggle('dark-theme');
-    const dark = isDarkMode();
-    const btn = document.getElementById('themeToggleBtn');
-    btn.innerHTML = dark ? '☀️ Modo Claro' : '🌙 Modo Escuro';
-
-    const etherCircle = document.getElementById('svgEtherCircle');
-    if (etherCircle) {
-      etherCircle.setAttribute("fill", dark ? "url(#gradEtherDark)" : "url(#gradEtherLight)");
+    function showToast(msg, isGold = false) {
+      const toast = document.getElementById('toastMessage');
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.className = isGold ? 'toast-box gold-toast' : 'toast-box';
+      toast.style.display = 'block';
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => {
+        toast.style.display = 'none';
+      }, 3400);
     }
 
-    for (let qId = 1; qId <= 21; qId++) {
-      if (answers['q' + qId] === undefined) {
-        const cavCircle = document.getElementById('cav-' + qId);
-        if (cavCircle) {
-          cavCircle.setAttribute("fill", dark ? "url(#gradEmptyDark)" : "url(#gradEmptyLight)");
+    function setAppMode(mode) {
+      const isOp = mode === 'operator';
+      document.body.classList.toggle('mode-operator', isOp);
+      document.body.classList.toggle('mode-student', !isOp);
+      document.getElementById('btnModeStudent').classList.toggle('active', !isOp);
+      document.getElementById('btnModeOperator').classList.toggle('active', isOp);
+    }
+
+    function isDarkMode() {
+      return document.body.classList.contains('dark-theme');
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle('dark-theme');
+      const dark = isDarkMode();
+      const btn = document.getElementById('themeToggleBtn');
+      btn.innerHTML = dark ? '☀️ Modo Claro' : '🌙 Modo Escuro';
+
+      const etherCircle = document.getElementById('svgEtherCircle');
+      if (etherCircle) {
+        etherCircle.setAttribute("fill", dark ? "url(#gradEtherDark)" : "url(#gradEtherLight)");
+      }
+
+      for (let qId = 1; qId <= 21; qId++) {
+        if (answers['q' + qId] === undefined) {
+          const cavCircle = document.getElementById('cav-' + qId);
+          if (cavCircle) {
+            cavCircle.setAttribute("fill", dark ? "url(#gradEmptyDark)" : "url(#gradEmptyLight)");
+          }
         }
       }
+
+      if (lastReport) {
+        renderClonedPranchaInReport();
+      }
     }
-  }
 
-  function playMetallicClack(intensity) {
-    try {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-      const now = audioCtx.currentTime;
-      const strikes = intensity === 2 ? 2 : 1;
+    function playMetallicClack(intensity) {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const strikes = intensity === 2 ? 2 : 1;
 
-      for (let s = 0; s < strikes; s++) {
-        const t = now + (s * 0.068);
-        const bufferSize = Math.floor(audioCtx.sampleRate * 0.02);
-        const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-        const data = noiseBuffer.getChannelData(0);
-        for (let i = 0; i < bufferSize; i++) {
-          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.25));
+        for (let s = 0; s < strikes; s++) {
+          const t = now + (s * 0.068);
+          const bufferSize = Math.floor(audioCtx.sampleRate * 0.02);
+          const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+          const data = noiseBuffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.25));
+          }
+
+          const noise = audioCtx.createBufferSource();
+          noise.buffer = noiseBuffer;
+          const filter = audioCtx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.setValueAtTime(intensity === 0 ? 3200 : (intensity === 1 ? 2200 : 1750), t);
+          filter.Q.setValueAtTime(4.5, t);
+
+          const noiseGain = audioCtx.createGain();
+          noiseGain.gain.setValueAtTime(intensity === 0 ? 0.35 : 0.75, t);
+          noiseGain.gain.exponentialRampToValueAtTime(0.001, t + 0.022);
+
+          noise.connect(filter);
+          filter.connect(noiseGain);
+          noiseGain.connect(audioCtx.destination);
+          noise.start(t);
+
+          let partials = [1480, 3190];
+          if (intensity === 1) partials = [980, 2110];
+          if (intensity === 2) partials = [720, 1590];
+
+          partials.forEach((freq, idx) => {
+            const osc = audioCtx.createOscillator();
+            const pGain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, t);
+            pGain.gain.setValueAtTime((intensity === 0 ? 0.08 : 0.16) / (idx + 1), t);
+            pGain.gain.exponentialRampToValueAtTime(0.0008, t + 0.045);
+            osc.connect(pGain);
+            pGain.connect(audioCtx.destination);
+            osc.start(t);
+            osc.stop(t + 0.05);
+          });
         }
+      } catch (e) {}
+    }
 
-        const noise = audioCtx.createBufferSource();
-        noise.buffer = noiseBuffer;
-        const filter = audioCtx.createBiquadFilter();
-        filter.type = 'bandpass';
-        filter.frequency.setValueAtTime(intensity === 0 ? 3200 : (intensity === 1 ? 2200 : 1750), t);
-        filter.Q.setValueAtTime(4.5, t);
+    function drawPranchaGeometry() {
+      const orbitLayer = document.getElementById('orbitLayer');
+      orbitLayer.innerHTML = '';
+      const cx = 340, cy = 315, radius = 190;
+      const dark = isDarkMode();
 
-        const noiseGain = audioCtx.createGain();
-        noiseGain.gain.setValueAtTime(intensity === 0 ? 0.35 : 0.75, t);
-        noiseGain.gain.exponentialRampToValueAtTime(0.001, t + 0.022);
+      const orbitCircle = document.createElementNS(SVG_NS, "circle");
+      orbitCircle.setAttribute("cx", cx);
+      orbitCircle.setAttribute("cy", cy);
+      orbitCircle.setAttribute("r", radius);
+      orbitCircle.setAttribute("fill", "none");
+      orbitCircle.setAttribute("stroke", "var(--svg-orbit)");
+      orbitCircle.setAttribute("stroke-width", "1.2");
+      orbitCircle.setAttribute("stroke-dasharray", "3,4");
+      orbitLayer.appendChild(orbitCircle);
 
-        noise.connect(filter);
-        filter.connect(noiseGain);
-        noiseGain.connect(audioCtx.destination);
-        noise.start(t);
+      const domainStep = (2 * Math.PI) / 7;
 
-        let partials = Array.of(1480, 3190);
-        if (intensity === 1) partials = Array.of(980, 2110);
-        if (intensity === 2) partials = Array.of(720, 1590);
+      domainsData.forEach((domain, dIdx) => {
+        const domainAngle = -Math.PI / 2 + (dIdx * domainStep);
+        const dx = cx + radius * Math.cos(domainAngle);
+        const dy = cy + radius * Math.sin(domainAngle);
 
-        partials.forEach((freq, idx) => {
-          const osc = audioCtx.createOscillator();
-          const pGain = audioCtx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(freq, t);
-          pGain.gain.setValueAtTime((intensity === 0 ? 0.08 : 0.16) / (idx + 1), t);
-          pGain.gain.exponentialRampToValueAtTime(0.0008, t + 0.045);
-          osc.connect(pGain);
-          pGain.connect(audioCtx.destination);
-          osc.start(t);
-          osc.stop(t + 0.05);
+        const dCircle = document.createElementNS(SVG_NS, "circle");
+        dCircle.setAttribute("id", "dom-circle-" + domain.id);
+        dCircle.setAttribute("cx", dx);
+        dCircle.setAttribute("cy", dy);
+        dCircle.setAttribute("r", "22");
+        dCircle.setAttribute("fill", "var(--svg-box-fill)");
+        dCircle.setAttribute("stroke", "var(--svg-gold-accent)");
+        dCircle.setAttribute("stroke-width", "2.2");
+        orbitLayer.appendChild(dCircle);
+
+        const labelRadius = radius + 36;
+        const lx = cx + labelRadius * Math.cos(domainAngle);
+        const ly = cy + labelRadius * Math.sin(domainAngle);
+        const cosVal = Math.cos(domainAngle);
+        let anchor = "middle";
+        if (cosVal > 0.25) anchor = "start";
+        else if (cosVal < -0.25) anchor = "end";
+
+        const dLabel = document.createElementNS(SVG_NS, "text");
+        dLabel.setAttribute("x", lx);
+        dLabel.setAttribute("y", ly);
+        dLabel.setAttribute("fill", "var(--svg-label)");
+        dLabel.setAttribute("font-size", "10.5");
+        dLabel.setAttribute("font-weight", "800");
+        dLabel.setAttribute("letter-spacing", "0.8");
+        dLabel.setAttribute("text-anchor", anchor);
+        dLabel.setAttribute("dominant-baseline", "middle");
+        dLabel.textContent = domain.shortName;
+        orbitLayer.appendChild(dLabel);
+
+        const dScore = document.createElementNS(SVG_NS, "text");
+        dScore.setAttribute("id", "dom-score-svg-" + domain.id);
+        dScore.setAttribute("x", dx);
+        dScore.setAttribute("y", dy + 1);
+        dScore.setAttribute("fill", "var(--svg-score)");
+        dScore.setAttribute("font-size", "11");
+        dScore.setAttribute("font-weight", "800");
+        dScore.setAttribute("text-anchor", "middle");
+        dScore.setAttribute("dominant-baseline", "middle");
+        dScore.textContent = "0/6";
+        orbitLayer.appendChild(dScore);
+
+        const groupOffsets = [0.30, 0.50, 0.70];
+
+        domain.questions.forEach((q, qIdx) => {
+          const qAngle = domainAngle + (groupOffsets[qIdx] * domainStep);
+          const qx = cx + radius * Math.cos(qAngle);
+          const qy = cy + radius * Math.sin(qAngle);
+
+          const qCircle = document.createElementNS(SVG_NS, "circle");
+          qCircle.setAttribute("id", "cav-" + q.id);
+          qCircle.setAttribute("cx", qx);
+          qCircle.setAttribute("cy", qy);
+          qCircle.setAttribute("r", "8.5");
+          qCircle.setAttribute("fill", dark ? "url(#gradEmptyDark)" : "url(#gradEmptyLight)");
+          qCircle.setAttribute("stroke", "var(--svg-cav-stroke)");
+          qCircle.setAttribute("stroke-width", "1.4");
+          orbitLayer.appendChild(qCircle);
+
+          const qNum = document.createElementNS(SVG_NS, "text");
+          qNum.setAttribute("id", "cav-txt-" + q.id);
+          qNum.setAttribute("x", qx);
+          qNum.setAttribute("y", qy + 0.5);
+          qNum.setAttribute("fill", "var(--svg-cav-txt)");
+          qNum.setAttribute("font-size", "7.5");
+          qNum.setAttribute("font-weight", "700");
+          qNum.setAttribute("text-anchor", "middle");
+          qNum.setAttribute("dominant-baseline", "middle");
+          qNum.textContent = q.id;
+          orbitLayer.appendChild(qNum);
         });
-      }
-    } catch (e) {}
-  }
-
-  function drawPranchaGeometry() {
-    const orbitLayer = document.getElementById('orbitLayer');
-    orbitLayer.innerHTML = '';
-    const cx = 340, cy = 315, radius = 190;
-    const dark = isDarkMode();
-
-    const orbitCircle = document.createElementNS(SVG_NS, "circle");
-    orbitCircle.setAttribute("cx", cx);
-    orbitCircle.setAttribute("cy", cy);
-    orbitCircle.setAttribute("r", radius);
-    orbitCircle.setAttribute("fill", "none");
-    orbitCircle.setAttribute("stroke", "var(--svg-orbit)");
-    orbitCircle.setAttribute("stroke-width", "1.2");
-    orbitCircle.setAttribute("stroke-dasharray", "3,4");
-    orbitLayer.appendChild(orbitCircle);
-
-    const domainStep = (2 * Math.PI) / 7;
-
-    domainsData.forEach((domain, dIdx) => {
-      const domainAngle = -Math.PI / 2 + (dIdx * domainStep);
-      const dx = cx + radius * Math.cos(domainAngle);
-      const dy = cy + radius * Math.sin(domainAngle);
-
-      const dCircle = document.createElementNS(SVG_NS, "circle");
-      dCircle.setAttribute("id", "dom-circle-" + domain.id);
-      dCircle.setAttribute("cx", dx);
-      dCircle.setAttribute("cy", dy);
-      dCircle.setAttribute("r", "22");
-      dCircle.setAttribute("fill", "var(--svg-box-fill)");
-      dCircle.setAttribute("stroke", "var(--border-gold)");
-      dCircle.setAttribute("stroke-width", "2.2");
-      orbitLayer.appendChild(dCircle);
-
-      const labelRadius = radius + 36;
-      const lx = cx + labelRadius * Math.cos(domainAngle);
-      const ly = cy + labelRadius * Math.sin(domainAngle);
-      const cosVal = Math.cos(domainAngle);
-      let anchor = "middle";
-      if (cosVal > 0.25) anchor = "start";
-      else if (cosVal < -0.25) anchor = "end";
-
-      const dLabel = document.createElementNS(SVG_NS, "text");
-      dLabel.setAttribute("x", lx);
-      dLabel.setAttribute("y", ly);
-      dLabel.setAttribute("fill", "var(--svg-label)");
-      dLabel.setAttribute("font-size", "10.5");
-      dLabel.setAttribute("font-weight", "800");
-      dLabel.setAttribute("letter-spacing", "0.8");
-      dLabel.setAttribute("text-anchor", anchor);
-      dLabel.setAttribute("dominant-baseline", "middle");
-      dLabel.textContent = domain.shortName;
-      orbitLayer.appendChild(dLabel);
-
-      const dScore = document.createElementNS(SVG_NS, "text");
-      dScore.setAttribute("id", "dom-score-svg-" + domain.id);
-      dScore.setAttribute("x", dx);
-      dScore.setAttribute("y", dy + 1);
-      dScore.setAttribute("fill", "var(--svg-score)");
-      dScore.setAttribute("font-size", "11");
-      dScore.setAttribute("font-weight", "800");
-      dScore.setAttribute("text-anchor", "middle");
-      dScore.setAttribute("dominant-baseline", "middle");
-      dScore.textContent = "0/6";
-      orbitLayer.appendChild(dScore);
-
-      const groupOffsets = Array.of(0.30, 0.50, 0.70);
-
-      domain.questions.forEach((q, qIdx) => {
-        const qAngle = domainAngle + (groupOffsets.at(qIdx) * domainStep);
-        const qx = cx + radius * Math.cos(qAngle);
-        const qy = cy + radius * Math.sin(qAngle);
-
-        const qCircle = document.createElementNS(SVG_NS, "circle");
-        qCircle.setAttribute("id", "cav-" + q.id);
-        qCircle.setAttribute("cx", qx);
-        qCircle.setAttribute("cy", qy);
-        qCircle.setAttribute("r", "8.5");
-        qCircle.setAttribute("fill", dark ? "url(#gradEmptyDark)" : "url(#gradEmptyLight)");
-        qCircle.setAttribute("stroke", "var(--svg-cav-stroke)");
-        qCircle.setAttribute("stroke-width", "1.4");
-        orbitLayer.appendChild(qCircle);
-
-        const qNum = document.createElementNS(SVG_NS, "text");
-        qNum.setAttribute("id", "cav-txt-" + q.id);
-        qNum.setAttribute("x", qx);
-        qNum.setAttribute("y", qy + 0.5);
-        qNum.setAttribute("fill", "var(--svg-cav-txt)");
-        qNum.setAttribute("font-size", "7.5");
-        qNum.setAttribute("font-weight", "bold");
-        qNum.setAttribute("text-anchor", "middle");
-        qNum.setAttribute("dominant-baseline", "middle");
-        qNum.textContent = q.id;
-        orbitLayer.appendChild(qNum);
       });
-    });
-  }
+    }
 
-  function initUI() {
-    drawPranchaGeometry();
-    const qContainer = document.getElementById('questionsContainer');
-    qContainer.innerHTML = '';
+    function initUI() {
+      drawPranchaGeometry();
+      const qContainer = document.getElementById('questionsContainer');
+      qContainer.innerHTML = '';
 
-    domainsData.forEach(domain => {
-      const cardDiv = document.createElement('div');
-      cardDiv.className = 'domain-card';
+      domainsData.forEach(domain => {
+        const cardDiv = document.createElement('div');
+        cardDiv.className = 'domain-card';
 
-      const headerDiv = document.createElement('div');
-      headerDiv.className = 'domain-header';
-      const h2 = document.createElement('h2');
-      h2.textContent = domain.name;
-      const badge = document.createElement('span');
-      badge.className = 'domain-badge';
-      badge.id = 'badge-' + domain.id;
-      badge.textContent = 'Aguardando';
-      headerDiv.appendChild(h2);
-      headerDiv.appendChild(badge);
-      cardDiv.appendChild(headerDiv);
+        const headerDiv = document.createElement('div');
+        headerDiv.className = 'domain-header';
 
-      domain.questions.forEach(q => {
-        const qItem = document.createElement('div');
-        qItem.className = 'question-item';
+        const titleWrap = document.createElement('div');
+        const h2 = document.createElement('h2');
+        h2.textContent = domain.name;
+        const sub = document.createElement('span');
+        sub.className = 'domain-mineral-sub';
+        sub.textContent = `${domain.subtitle} • ${domain.mineral}`;
+        titleWrap.appendChild(h2);
+        titleWrap.appendChild(sub);
 
-        const qText = document.createElement('div');
-        qText.className = 'q-text';
-        qText.textContent = q.text;
-        qItem.appendChild(qText);
+        const badge = document.createElement('span');
+        badge.className = 'domain-badge tabular-nums';
+        badge.id = 'badge-' + domain.id;
+        badge.textContent = 'Aguardando';
 
-        if (q.hint) {
-          const qHint = document.createElement('div');
-          qHint.className = 'q-hint';
-          qHint.textContent = q.hint;
-          qItem.appendChild(qHint);
-        }
+        headerDiv.appendChild(titleWrap);
+        headerDiv.appendChild(badge);
+        cardDiv.appendChild(headerDiv);
 
-        const optGroup = document.createElement('div');
-        optGroup.className = 'options-group';
+        domain.questions.forEach(q => {
+          const qItem = document.createElement('div');
+          qItem.className = 'question-item';
 
-        const labels = Array.of('RARO (Dourada • 0)', 'ÀS VEZES (Prateada • 1)', 'SEMPRE (Ferro Escuro • 2)');
-        labels.forEach((lbl, val) => {
-          const btn = document.createElement('button');
+          const qText = document.createElement('div');
+          qText.className = 'q-text';
+          qText.textContent = q.text;
+          qItem.appendChild(qText);
+
+          if (q.hint) {
+            const qHint = document.createElement('div');
+            qHint.className = 'q-hint';
+            qHint.textContent = q.hint;
+            qItem.appendChild(qHint);
+          }
+
+          const optGroup = document.createElement('div');
+          optGroup.className = 'options-group';
+
+          const labels = ['RARO (Enxofre • 0)', 'ÀS VEZES (Mercúrio • 1)', 'SEMPRE (Sal • 2)'];
+          labels.forEach((lbl, val) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'opt-btn';
+            btn.id = 'btn-' + q.id + '-' + val;
+            btn.textContent = lbl;
+            btn.onclick = () => selectAnswer(q.id, val, domain.id);
+            optGroup.appendChild(btn);
+          });
+
+          qItem.appendChild(optGroup);
+          cardDiv.appendChild(qItem);
+        });
+
+        qContainer.appendChild(cardDiv);
+      });
+    }
+
+    function selectAnswer(qId, value, domainId, silent = false) {
+      const numericVal = Number(value);
+      answers['q' + qId] = numericVal;
+      if (!silent) playMetallicClack(numericVal);
+
+      for (let opt = 0; opt <= 2; opt++) {
+        const btn = document.getElementById('btn-' + qId + '-' + opt);
+        if (btn) {
           btn.className = 'opt-btn';
-          btn.id = 'btn-' + q.id + '-' + val;
-          btn.textContent = lbl;
-          btn.onclick = () => selectAnswer(q.id, val, domain.id);
-          optGroup.appendChild(btn);
+          if (opt === numericVal) btn.classList.add('selected-' + numericVal);
+        }
+      }
+
+      const cavCircle = document.getElementById('cav-' + qId);
+      const cavTxt = document.getElementById('cav-txt-' + qId);
+      if (cavCircle && cavTxt) {
+        if (numericVal === 0) {
+          cavCircle.setAttribute("fill", "url(#gradGold)");
+          cavCircle.setAttribute("stroke", "#a16207");
+          cavTxt.setAttribute("fill", "#422006");
+        } else if (numericVal === 1) {
+          cavCircle.setAttribute("fill", "url(#gradSilver)");
+          cavCircle.setAttribute("stroke", "#475569");
+          cavTxt.setAttribute("fill", "#0f172a");
+        } else {
+          cavCircle.setAttribute("fill", "url(#gradIron)");
+          cavCircle.setAttribute("stroke", "#C92A2A");
+          cavTxt.setAttribute("fill", "#FFFFFF");
+        }
+      }
+      updateBoardState();
+    }
+
+    function updateBoardState() {
+      let answeredCount = 0;
+      let runningTotal = 0;
+
+      domainsData.forEach(domain => {
+        let domainSum = 0;
+        let domainAnswered = 0;
+        domain.questions.forEach(q => {
+          const v = answers['q' + q.id];
+          if (typeof v === 'number' && !Number.isNaN(v)) {
+            domainSum += v;
+            domainAnswered++;
+            answeredCount++;
+          }
+        });
+        runningTotal += domainSum;
+
+        const badgeEl = document.getElementById('badge-' + domain.id);
+        const domCircle = document.getElementById('dom-circle-' + domain.id);
+        const domScoreSvg = document.getElementById('dom-score-svg-' + domain.id);
+
+        if (domScoreSvg) domScoreSvg.textContent = `${domainSum}/6`;
+        if (!badgeEl) return;
+
+        badgeEl.className = 'domain-badge tabular-nums';
+        if (domainAnswered === 0) {
+          badgeEl.innerText = 'Aguardando';
+          if (domCircle) domCircle.setAttribute("stroke", "var(--svg-gold-accent)");
+        } else if (domainAnswered < domain.questions.length) {
+          badgeEl.innerText = `Parcial ${domainAnswered}/${domain.questions.length} (${domainSum}/6)`;
+          if (domCircle) domCircle.setAttribute("stroke", "var(--svg-gold-accent)");
+        } else if (domainSum <= 1) {
+          badgeEl.classList.add('status-0');
+          badgeEl.innerText = `Soberania (${domainSum}/6)`;
+          if (domCircle) domCircle.setAttribute("stroke", "#2E8B57");
+        } else if (domainSum <= 3) {
+          badgeEl.classList.add('status-1');
+          badgeEl.innerText = `Inércia (${domainSum}/6)`;
+          if (domCircle) domCircle.setAttribute("stroke", "#EAB308");
+        } else {
+          badgeEl.classList.add('status-2');
+          badgeEl.innerText = `Caos (${domainSum}/6)`;
+          if (domCircle) domCircle.setAttribute("stroke", "#C92A2A");
+        }
+      });
+
+      document.getElementById('progressText').innerText = `${answeredCount} / 21 Cavidades`;
+      const pct = Math.round((runningTotal / 42) * 100);
+      const centerScore = document.getElementById('centerScoreText');
+      const centerPct = document.getElementById('centerPercentText');
+      if (centerScore) centerScore.textContent = `${runningTotal}/42`;
+      if (centerPct) centerPct.textContent = `${pct}%`;
+    }
+
+    function runSimulation() {
+      playMetallicClack(2);
+      if (!document.getElementById('consulenteName').value.trim()) {
+        document.getElementById('consulenteName').value = `Consulente Simulado #${Math.floor(1000 + Math.random() * 8999)}`;
+      }
+      if (!document.getElementById('consulenteBirth').value) {
+        document.getElementById('consulenteBirth').value = '1988-07-14';
+      }
+
+      const domainWeights = {};
+      for (let d = 1; d <= 7; d++) domainWeights[d] = Math.random();
+
+      for (let qId = 1; qId <= 21; qId++) {
+        const domainId = Math.ceil(qId / 3);
+        const w = domainWeights[domainId];
+        const r = Math.random();
+        let val = 0;
+        if (w > 0.72) val = r < 0.72 ? 2 : (r < 0.94 ? 1 : 0);
+        else if (w > 0.42) val = r < 0.65 ? 1 : (r < 0.85 ? 2 : 0);
+        else val = r < 0.72 ? 0 : (r < 0.94 ? 1 : 2);
+        selectAnswer(qId, val, domainId, true);
+      }
+      generateReport(true);
+    }
+
+    function resetBoard() {
+      answers = {};
+      lastReport = null;
+      document.getElementById('consulenteName').value = '';
+      document.getElementById('consulenteBirth').value = '';
+      document.getElementById('resultsSection').style.display = 'none';
+      const hintBanner = document.getElementById('printHintBanner');
+      if (hintBanner) hintBanner.style.display = 'none';
+      initUI();
+      updateBoardState();
+      showToast('Prancha zerada para nova aferição.', true);
+    }
+
+    function formatBirthDateBR(isoDate) {
+      if (!isoDate) return 'Não informada';
+      const parts = isoDate.split('-');
+      if (parts.length !== 3) return isoDate;
+      return `${parts[2]}/${parts[1]}/${parts[0]}`;
+    }
+
+    function generateUniqueCode(totalIGF) {
+      const now = new Date();
+      const yy = String(now.getFullYear()).slice(-2);
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const dd = String(now.getDate()).padStart(2, '0');
+      const igfStr = String(totalIGF).padStart(2, '0');
+      const rand = Math.random().toString(36).substring(2, 6).toUpperCase().padEnd(4, 'X');
+      return `PA-${yy}${mm}${dd}-${igfStr}-${rand}`;
+    }
+
+    function computeExactPercentages(counts) {
+      const total = counts.reduce((acc, n) => acc + n, 0);
+      if (total <= 0) return counts.map(() => 0);
+
+      // Método do Maior Resto (Hamilton): soma sempre exata em 100% e nunca atribui % a contagem zero
+      const exact = counts.map(n => (n / total) * 100);
+      const floored = exact.map(v => Math.floor(v));
+      let remainder = 100 - floored.reduce((acc, n) => acc + n, 0);
+
+      const order = exact
+        .map((v, idx) => ({ idx, frac: v - floored[idx], count: counts[idx] }))
+        .filter(item => item.count > 0)
+        .sort((a, b) => b.frac - a.frac || b.count - a.count || a.idx - b.idx);
+
+      for (let i = 0; i < remainder && i < order.length; i++) {
+        floored[order[i].idx] += 1;
+      }
+      return floored;
+    }
+
+    function renderRadarChartSVG(domainResults) {
+      const svg = document.getElementById('laudoRadarSVG');
+      if (!svg) return;
+      const cx = 230;
+      const cy = 182;
+      const maxR = 110;
+      const step = (2 * Math.PI) / 7;
+      let html = '';
+
+      // Anéis heptagonais de referência (níveis 2, 4, 6) com marcação numérica de escala
+      [2, 4, 6].forEach(level => {
+        const r = (level / 6) * maxR;
+        const pts = [];
+        for (let i = 0; i < 7; i++) {
+          const ang = -Math.PI / 2 + i * step;
+          pts.push(`${(cx + r * Math.cos(ang)).toFixed(1)},${(cy + r * Math.sin(ang)).toFixed(1)}`);
+        }
+        html += `<polygon points="${pts.join(' ')}" fill="none" stroke="var(--border-soft)" stroke-width="${level === 6 ? '1.4' : '1'}" ${level < 6 ? 'stroke-dasharray="3,3"' : ''} />`;
+        html += `<text x="${(cx + 5).toFixed(1)}" y="${(cy - r + 10).toFixed(1)}" fill="var(--text-muted)" font-size="8" font-weight="700" text-anchor="start">${level}</text>`;
+      });
+
+      // Eixos radiais + rótulos dos 7 domínios
+      const dataPts = [];
+      const vertexDots = [];
+
+      domainResults.forEach((d, i) => {
+        const ang = -Math.PI / 2 + i * step;
+        const xEnd = cx + maxR * Math.cos(ang);
+        const yEnd = cy + maxR * Math.sin(ang);
+        html += `<line x1="${cx}" y1="${cy}" x2="${xEnd.toFixed(1)}" y2="${yEnd.toFixed(1)}" stroke="var(--border-soft)" stroke-width="1" />`;
+
+        // Plotagem matemática exata (0/6 = centro exato, 6/6 = borda máxima)
+        const valR = (d.score / 6) * maxR;
+        const vx = cx + valR * Math.cos(ang);
+        const vy = cy + valR * Math.sin(ang);
+        dataPts.push(`${vx.toFixed(1)},${vy.toFixed(1)}`);
+        vertexDots.push(`<circle cx="${vx.toFixed(1)}" cy="${vy.toFixed(1)}" r="4.6" fill="${d.colorHex}" stroke="#FFFFFF" stroke-width="1.4" />`);
+
+        const labelR = maxR + 28;
+        const lx = cx + labelR * Math.cos(ang);
+        const ly = cy + labelR * Math.sin(ang);
+        const cosVal = Math.cos(ang);
+        let anchor = 'middle';
+        if (cosVal > 0.25) anchor = 'start';
+        else if (cosVal < -0.25) anchor = 'end';
+
+        html += `<text x="${lx.toFixed(1)}" y="${(ly - 4).toFixed(1)}" fill="var(--text-main)" font-size="9.5" font-weight="800" text-anchor="${anchor}">${d.shortName}</text>`;
+        html += `<text x="${lx.toFixed(1)}" y="${(ly + 8).toFixed(1)}" fill="${d.colorHex}" font-size="9" font-weight="700" text-anchor="${anchor}">${d.score}/6</text>`;
+      });
+
+      // Polígono de deformação do território
+      html += `<polygon points="${dataPts.join(' ')}" fill="rgba(197, 160, 89, 0.28)" stroke="#C5A059" stroke-width="2.2" stroke-linejoin="round" />`;
+      html += vertexDots.join('');
+
+      svg.innerHTML = html;
+    }
+
+    function renderStackedBarSVG(count0, count1, count2) {
+      const svg = document.getElementById('laudoStackedSVG');
+      const legend = document.getElementById('laudoStackedLegend');
+      if (!svg || !legend) return;
+
+      const total = Math.max(1, count0 + count1 + count2);
+      const [p0, p1, p2] = computeExactPercentages([count0, count1, count2]);
+
+      const barW = 600;
+      const barH = 26;
+      const w0 = (count0 / total) * barW;
+      const w1 = (count1 / total) * barW;
+      const w2 = barW - w0 - w1;
+
+      let html = `<defs><clipPath id="stackedClip"><rect x="0" y="6" width="${barW}" height="${barH}" rx="4" /></clipPath></defs>`;
+      html += `<rect x="0" y="6" width="${barW}" height="${barH}" rx="4" fill="var(--bg-subtle)" />`;
+      html += `<g clip-path="url(#stackedClip)">`;
+      if (w0 > 0) html += `<rect x="0" y="6" width="${w0.toFixed(2)}" height="${barH}" fill="#2E8B57" />`;
+      if (w1 > 0) html += `<rect x="${w0.toFixed(2)}" y="6" width="${w1.toFixed(2)}" height="${barH}" fill="#EAB308" />`;
+      if (w2 > 0) html += `<rect x="${(w0 + w1).toFixed(2)}" y="6" width="${w2.toFixed(2)}" height="${barH}" fill="#C92A2A" />`;
+      html += `</g>`;
+
+      if (w0 >= 44) html += `<text x="${(w0 / 2).toFixed(1)}" y="22.5" fill="#FFFFFF" font-size="11" font-weight="800" text-anchor="middle">${p0}%</text>`;
+      if (w1 >= 44) html += `<text x="${(w0 + w1 / 2).toFixed(1)}" y="22.5" fill="#111111" font-size="11" font-weight="800" text-anchor="middle">${p1}%</text>`;
+      if (w2 >= 44) html += `<text x="${(w0 + w1 + w2 / 2).toFixed(1)}" y="22.5" fill="#FFFFFF" font-size="11" font-weight="800" text-anchor="middle">${p2}%</text>`;
+
+      svg.innerHTML = html;
+
+      legend.innerHTML = `
+        <span class="stacked-legend-item"><span class="stacked-dot" style="background:#2E8B57;"></span>Soberania: ${count0} (${p0}%)</span>
+        <span class="stacked-legend-item"><span class="stacked-dot" style="background:#EAB308;"></span>Inércia: ${count1} (${p1}%)</span>
+        <span class="stacked-legend-item"><span class="stacked-dot" style="background:#C92A2A;"></span>Caos: ${count2} (${p2}%)</span>
+      `;
+    }
+
+    function renderClonedPranchaInReport() {
+      const originalSvg = document.getElementById('pranchaSVG');
+      const mount = document.getElementById('laudoPranchaMount');
+      if (!originalSvg || !mount) return;
+
+      const clone = originalSvg.cloneNode(true);
+      clone.removeAttribute('id');
+
+      // Prefixa todos os IDs e referências url(#...) para evitar colisão e manter gradientes visíveis no @media print
+      clone.querySelectorAll('[id]').forEach(el => {
+        el.setAttribute('id', 'report-' + el.getAttribute('id'));
+      });
+      clone.querySelectorAll('[fill]').forEach(el => {
+        const fill = el.getAttribute('fill') || '';
+        if (fill.startsWith('url(#')) {
+          el.setAttribute('fill', fill.replace('url(#', 'url(#report-'));
+        }
+      });
+
+      mount.innerHTML = '';
+      mount.appendChild(clone);
+    }
+
+    function handlePrintPDF() {
+      const hintBanner = document.getElementById('printHintBanner');
+      const hintMsg = 'Se a janela de impressão não abrir no modo Preview, salve o arquivo .html no computador ou pressione Ctrl+P.';
+      let inIframe = false;
+      try {
+        inIframe = window.self !== window.top;
+      } catch (e) {
+        inIframe = true;
+      }
+
+      if (inIframe && hintBanner) {
+        hintBanner.style.display = 'block';
+        showToast(hintMsg, true);
+      }
+
+      try {
+        window.print();
+      } catch (err) {
+        if (hintBanner) hintBanner.style.display = 'block';
+        showToast(hintMsg, true);
+      }
+    }
+
+    function generateReport(isSimulation = false) {
+      const isOperator = document.body.classList.contains('mode-operator');
+      const nameInput = document.getElementById('consulenteName');
+      const rawName = nameInput ? nameInput.value.trim() : '';
+
+      // Trava de Nome Obrigatório no modo Aluno
+      if (!isOperator && !rawName) {
+        showToast('Informe seu nome completo para emitir o laudo oficial.');
+        if (nameInput) nameInput.focus();
+        return;
+      }
+
+      let missingCount = 0;
+      for (let qId = 1; qId <= 21; qId++) {
+        const v = answers['q' + qId];
+        if (typeof v !== 'number' || Number.isNaN(v) || v < 0 || v > 2) {
+          missingCount++;
+        }
+      }
+      if (missingCount > 0) {
+        showToast(`Preencha todas as 21 cavidades da Prancha antes de gerar o laudo técnico (faltam ${missingCount}).`);
+        return;
+      }
+
+      playMetallicClack(2);
+
+      const name = rawName || 'Consulente';
+      const birthFormatted = formatBirthDateBR(document.getElementById('consulenteBirth').value.trim());
+      const now = new Date();
+      const dateOnly = now.toLocaleDateString('pt-BR');
+      const timeOnly = now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+      const dateTimeFormatted = `${dateOnly} às ${timeOnly}`;
+
+      let totalIGF = 0;
+      let count0 = 0;
+      let count1 = 0;
+      let count2 = 0;
+      const criticalQuestions = [];
+      const domainResults = [];
+
+      domainsData.forEach(domain => {
+        let sum = 0;
+        domain.questions.forEach(q => {
+          const val = answers['q' + q.id];
+          sum += val;
+          if (val === 0) count0++;
+          else if (val === 1) count1++;
+          else {
+            count2++;
+            criticalQuestions.push({ id: q.id, text: q.text, domainName: domain.shortName });
+          }
         });
 
-        qItem.appendChild(optGroup);
-        cardDiv.appendChild(qItem);
+        totalIGF += sum;
+        const domPct = Math.round((sum / 6) * 100);
+        let statusLabel = 'SOBERANIA';
+        let rowCls = 'st-sov';
+        let colorHex = '#2E8B57';
+        let bgVar = 'var(--status-sov-bg)';
+
+        if (sum >= 4) {
+          statusLabel = 'CAOS';
+          rowCls = 'st-chaos';
+          colorHex = '#C92A2A';
+          bgVar = 'var(--chaos-bg)';
+        } else if (sum >= 2) {
+          statusLabel = 'INÉRCIA';
+          rowCls = 'st-inert';
+          colorHex = '#EAB308';
+          bgVar = 'var(--status-inert-bg)';
+        }
+
+        domainResults.push({
+          id: domain.id,
+          name: domain.name,
+          shortName: domain.shortName,
+          subtitle: domain.subtitle,
+          mineral: domain.mineral,
+          score: sum,
+          pct: domPct,
+          statusLabel,
+          rowCls,
+          colorHex,
+          bgVar
+        });
       });
 
-      qContainer.appendChild(cardDiv);
-    });
-  }
+      const pct = Math.round((totalIGF / 42) * 100);
+      const code = generateUniqueCode(totalIGF);
 
-  function selectAnswer(qId, value, domainId, silent = false) {
-    answers['q' + qId] = value;
-    if (!silent) playMetallicClack(value);
-
-    for (let opt = 0; opt <= 2; opt++) {
-      const btn = document.getElementById('btn-' + qId + '-' + opt);
-      if (btn) {
-        btn.className = 'opt-btn';
-        if (opt === value) btn.classList.add('selected-' + value);
+      let igfClassLabel = 'SOBERANIA ATIVA';
+      let igfColor = 'var(--status-sov)';
+      let igfBg = 'var(--status-sov-bg)';
+      if (pct >= 51) {
+        igfClassLabel = 'CAOS GLOBAL';
+        igfColor = 'var(--chaos-alert)';
+        igfBg = 'var(--chaos-bg)';
+      } else if (pct >= 25) {
+        igfClassLabel = 'INÉRCIA MORNA';
+        igfColor = 'var(--status-inert)';
+        igfBg = 'var(--status-inert-bg)';
       }
-    }
 
-    const cavCircle = document.getElementById('cav-' + qId);
-    const cavTxt = document.getElementById('cav-txt-' + qId);
-    if (cavCircle && cavTxt) {
-      if (value === 0) {
-        cavCircle.setAttribute("fill", "url(#gradGold)");
-        cavCircle.setAttribute("stroke", "#a16207");
-        cavTxt.setAttribute("fill", "#422006");
-      } else if (value === 1) {
-        cavCircle.setAttribute("fill", "url(#gradSilver)");
-        cavCircle.setAttribute("stroke", "#475569");
-        cavTxt.setAttribute("fill", "#0f172a");
-      } else {
-        cavCircle.setAttribute("fill", "url(#gradIron)");
-        cavCircle.setAttribute("stroke", "#dc2626");
-        cavTxt.setAttribute("fill", "#ffffff");
+      // BLOCO 1 — Autenticidade
+      document.getElementById('laudoName').textContent = name;
+      document.getElementById('laudoBirth').textContent = `Nascimento: ${birthFormatted}`;
+      document.getElementById('laudoDateTime').textContent = `Data/Hora: ${dateTimeFormatted}`;
+      document.getElementById('laudoCode').textContent = code;
+
+      // BANNER DE DESTAQUE DO ESTADO PRINCIPAL
+      const bannerEl = document.getElementById('laudoStateBanner');
+      const bannerTitleEl = document.getElementById('laudoStateTitle');
+      const bannerIgfEl = document.getElementById('laudoBannerIGF');
+      const bannerPctEl = document.getElementById('laudoBannerPct');
+      if (bannerEl) {
+        bannerEl.style.borderLeftColor = igfColor;
+        bannerEl.style.backgroundColor = igfBg;
       }
-    }
-    updateBoardState();
-  }
+      if (bannerTitleEl) {
+        bannerTitleEl.textContent = igfClassLabel;
+        bannerTitleEl.style.color = igfColor;
+      }
+      if (bannerIgfEl) bannerIgfEl.textContent = `${totalIGF}/42`;
+      if (bannerPctEl) {
+        bannerPctEl.textContent = `${pct}%`;
+        bannerPctEl.style.color = igfColor;
+      }
 
-  function updateBoardState() {
-    document.getElementById('progressText').innerText = Object.keys(answers).length + ' / 21 Cavidades';
-    let runningTotal = 0;
+      // FAIXA DE DESTAQUE DOS DOMÍNIOS EM CAOS (FOCO DE DIREÇÃO)
+      const chaosDomains = domainResults
+        .filter(d => d.score >= 4)
+        .sort((a, b) => b.score - a.score || a.id - b.id);
 
-    domainsData.forEach(domain => {
-      let domainSum = 0;
-      domain.questions.forEach(q => {
-        if (answers['q' + q.id] !== undefined) domainSum += answers['q' + q.id];
+      const chaosBannerEl = document.getElementById('laudoChaosFocusBanner');
+      const chaosLabelEl = document.getElementById('laudoChaosFocusLabel');
+      const chaosListEl = document.getElementById('laudoChaosFocusList');
+      if (chaosBannerEl && chaosLabelEl && chaosListEl) {
+        if (chaosDomains.length > 0) {
+          chaosBannerEl.classList.remove('is-clear');
+          chaosLabelEl.textContent = 'FOCO DE DIREÇÃO — DOMÍNIO(S) EM CAOS';
+          chaosListEl.textContent = chaosDomains.map(d => `${d.shortName} ${d.pct}%`).join(' • ');
+        } else {
+          chaosBannerEl.classList.add('is-clear');
+          chaosLabelEl.textContent = 'FOCO DE DIREÇÃO';
+          chaosListEl.textContent = 'Nenhum domínio em estado de Caos nesta leitura.';
+        }
+      }
+
+      // BLOCO 2 — Termômetro do IGF e Distribuição das 21 Cavidades
+      document.getElementById('laudoIGFScore').textContent = `${totalIGF}/42`;
+      document.getElementById('laudoIGFPct').textContent = `${pct}%`;
+
+      const bandEl = document.getElementById('laudoIGFBand');
+      bandEl.textContent = igfClassLabel;
+      bandEl.style.color = igfColor;
+      bandEl.style.backgroundColor = igfBg;
+
+      const fillEl = document.getElementById('laudoThermoFill');
+      fillEl.style.width = `${pct}%`;
+      fillEl.style.backgroundColor = igfColor;
+
+      renderStackedBarSVG(count0, count1, count2);
+
+      document.getElementById('countSoberania').textContent = `${count0} / 21`;
+      document.getElementById('countInercia').textContent = `${count1} / 21`;
+      document.getElementById('countCaos').textContent = `${count2} / 21`;
+
+      // Comparativo Automático de Evolução (localStorage)
+      const evoEl = document.getElementById('laudoEvolutionLine');
+      const STORAGE_KEY = 'pontemetria_last_reading';
+      let prevReading = null;
+      try {
+        const savedRaw = localStorage.getItem(STORAGE_KEY);
+        if (savedRaw) {
+          const parsed = JSON.parse(savedRaw);
+          if (parsed && typeof parsed.igf === 'number' && typeof parsed.pct === 'number' && parsed.date) {
+            prevReading = parsed;
+          }
+        }
+      } catch (e) {}
+
+      if (evoEl) {
+        if (prevReading) {
+          const diff = totalIGF - prevReading.igf;
+          let diffText = 'Sem variação de pontos';
+          let diffColor = 'var(--text-muted)';
+          if (diff < 0) {
+            const absDiff = Math.abs(diff);
+            diffText = `Redução de ${absDiff} ${absDiff === 1 ? 'ponto' : 'pontos'}`;
+            diffColor = 'var(--status-sov)';
+          } else if (diff > 0) {
+            diffText = `Aumento de ${diff} ${diff === 1 ? 'ponto' : 'pontos'}`;
+            diffColor = 'var(--chaos-alert)';
+          }
+          evoEl.innerHTML = '';
+          evoEl.appendChild(document.createTextNode(
+            `Evolução registrada: Leitura anterior (${prevReading.date}): ${prevReading.igf}/42 (${prevReading.pct}%) → Atual: ${totalIGF}/42 (${pct}%) • `
+          ));
+          const diffSpan = document.createElement('span');
+          diffSpan.className = 'evolution-diff';
+          diffSpan.style.color = diffColor;
+          diffSpan.textContent = diffText;
+          evoEl.appendChild(diffSpan);
+          evoEl.style.display = 'block';
+        } else {
+          evoEl.style.display = 'none';
+          evoEl.textContent = '';
+        }
+      }
+
+      if (!isSimulation) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({ igf: totalIGF, pct, date: dateOnly }));
+        } catch (e) {}
+      }
+
+      // BLOCO 3 — Mapa Radar Heptagonal + Placar Ordenado (Maior Caos -> Maior Soberania)
+      renderRadarChartSVG(domainResults);
+
+      const sortedDomains = [...domainResults].sort((a, b) => b.score - a.score || a.id - b.id);
+      const domainsListEl = document.getElementById('laudoDomainsList');
+      domainsListEl.innerHTML = '';
+
+      sortedDomains.forEach(d => {
+        const row = document.createElement('div');
+        row.className = `dom-placar-row ${d.rowCls}`;
+
+        const infoDiv = document.createElement('div');
+        const titleDiv = document.createElement('div');
+        titleDiv.className = 'dom-row-title';
+        titleDiv.textContent = d.name;
+        const mineralDiv = document.createElement('div');
+        mineralDiv.className = 'dom-row-mineral';
+        mineralDiv.textContent = `Âncora Mineral: ${d.mineral}`;
+        infoDiv.appendChild(titleDiv);
+        infoDiv.appendChild(mineralDiv);
+
+        const barWrap = document.createElement('div');
+        barWrap.className = 'dom-mini-bar-wrap tabular-nums';
+
+        const scoreSpan = document.createElement('span');
+        scoreSpan.className = 'dom-row-score';
+        scoreSpan.textContent = `${d.score}/6`;
+
+        const track = document.createElement('div');
+        track.className = 'dom-mini-track';
+        const fill = document.createElement('div');
+        fill.className = 'dom-mini-fill';
+        fill.style.width = `${d.pct}%`;
+        fill.style.backgroundColor = d.colorHex;
+        track.appendChild(fill);
+
+        const pctSpan = document.createElement('span');
+        pctSpan.className = 'dom-row-pct';
+        pctSpan.textContent = `${d.pct}%`;
+
+        barWrap.appendChild(scoreSpan);
+        barWrap.appendChild(track);
+        barWrap.appendChild(pctSpan);
+
+        const pill = document.createElement('span');
+        pill.className = 'dom-status-pill';
+        pill.textContent = d.statusLabel;
+        pill.style.color = d.colorHex;
+        pill.style.backgroundColor = d.bgVar;
+
+        row.appendChild(infoDiv);
+        row.appendChild(barWrap);
+        row.appendChild(pill);
+        domainsListEl.appendChild(row);
       });
-      runningTotal += domainSum;
 
-      const badgeEl = document.getElementById('badge-' + domain.id);
-      const domCircle = document.getElementById('dom-circle-' + domain.id);
-      const domScoreSvg = document.getElementById('dom-score-svg-' + domain.id);
-
-      badgeEl.className = 'domain-badge';
-      if (domScoreSvg) domScoreSvg.textContent = domainSum + '/6';
-
-      if (domainSum <= 2) {
-        badgeEl.classList.add('status-0');
-        badgeEl.innerText = 'Soberania (' + domainSum + '/6)';
-        if (domCircle) domCircle.setAttribute("stroke", "#ca8a04");
-      } else if (domainSum <= 4) {
-        badgeEl.classList.add('status-1');
-        badgeEl.innerText = 'Inerte (' + domainSum + '/6)';
-        if (domCircle) domCircle.setAttribute("stroke", "#64748b");
+      // BLOCO 4 — Raio-X das Cavidades Críticas (Nota Máxima = 2 • Caos)
+      const critContainer = document.getElementById('laudoCriticalContent');
+      critContainer.innerHTML = '';
+      if (criticalQuestions.length === 0) {
+        const emptyP = document.createElement('p');
+        emptyP.className = 'critical-empty';
+        emptyP.textContent = 'Nenhuma cavidade em estado crítico (Caos = 2).';
+        critContainer.appendChild(emptyP);
       } else {
-        badgeEl.classList.add('status-2');
-        badgeEl.innerText = 'Estado de Caos (' + domainSum + '/6)';
-        if (domCircle) domCircle.setAttribute("stroke", "#dc2626");
+        const ul = document.createElement('ul');
+        ul.className = 'critical-list';
+        criticalQuestions.forEach(item => {
+          const li = document.createElement('li');
+          li.textContent = `[${item.domainName}] ${item.text}`;
+          ul.appendChild(li);
+        });
+        critContainer.appendChild(ul);
       }
-    });
 
-    const pct = Math.round((runningTotal / 42) * 100);
-    const centerScore = document.getElementById('centerScoreText');
-    const centerPct = document.getElementById('centerPercentText');
-    if (centerScore) centerScore.textContent = runningTotal + '/42';
-    if (centerPct) centerPct.textContent = pct + '%';
-  }
+      // PRANCHA ALQUÍMICA PREENCHIDA (LOGO ABAIXO DO BLOCO 4)
+      renderClonedPranchaInReport();
 
-  function runSimulation() {
-    playMetallicClack(2);
-    const archetypes = Array.of(
-      "Caso Relacionamento & Limites",
-      "Caso Finanças & Impulso",
-      "Caso Saúde & Vitalidade",
-      "Caso Dual (Afetivo + Caixa)",
-      "Caso Estagnação (Sem Caos 5-6)",
-      "Caso Sobrecarga Geral"
-    );
-    const randomArch = archetypes.at(Math.floor(Math.random() * archetypes.length));
-    document.getElementById('consulenteName').value = randomArch + ' (#' + Math.floor(1000 + Math.random() * 8999) + ')';
-    document.getElementById('consulenteBirth').value = '1988-07-14';
+      // BLOCO 5 — Alerta de Checagem Cruzada (Apenas se houver contradição)
+      const contradictions = [];
+      if (answers.q2 === 0 && answers.q16 === 2) {
+        contradictions.push('Conflito P2 = 0 e P16 = 2 (Decisão vs. Impulso): informou raramente se arrepender das escolhas, mas marcou agir sempre por impulso cego.');
+      }
+      if (answers.q15 === 0 && (answers.q13 === 2 || answers.q14 === 2)) {
+        contradictions.push('Conflito P15 = 0 e P13/P14 = 2 (Estabilidade vs. Apego): informou raramente oscilar de extremo emocional, mas marcou apego rápido ou incapacidade de desapegar sempre.');
+      }
+      if (answers.q6 === 0 && answers.q17 === 2) {
+        contradictions.push('Conflito P6 = 0 e P17 = 2 (Caixa vs. Consumo): informou que o dinheiro raramente some, mas marcou gastar/consumir para tapar vazio emocional sempre.');
+      }
+      if (answers.q1 === 0 && answers.q5 === 2) {
+        contradictions.push('Conflito P1 = 0 e P5 = 2 (Decisão vs. Acabativa): informou raramente travar antes de agir, mas marcou sempre começar projetos sem finalizar.');
+      }
 
-    const domainWeights = {};
-    for (let d = 1; d <= 7; d++) domainWeights[d] = Math.random();
-
-    for (let qId = 1; qId <= 21; qId++) {
-      const domainId = Math.ceil(qId / 3);
-      const w = domainWeights[domainId], r = Math.random();
-      let val = 0;
-      if (w > 0.72) {
-        val = r < 0.72 ? 2 : (r < 0.94 ? 1 : 0);
-      } else if (w > 0.42) {
-        val = r < 0.65 ? 1 : (r < 0.85 ? 2 : 0);
+      const contraBlock = document.getElementById('blockContradictions');
+      const contraList = document.getElementById('laudoContradictionsList');
+      contraList.innerHTML = '';
+      if (contradictions.length > 0) {
+        contradictions.forEach(msg => {
+          const li = document.createElement('li');
+          li.textContent = msg;
+          contraList.appendChild(li);
+        });
+        contraBlock.style.display = 'block';
       } else {
-        val = r < 0.72 ? 0 : (r < 0.94 ? 1 : 2);
+        contraBlock.style.display = 'none';
       }
-      selectAnswer(qId, val, domainId, true);
+
+      lastReport = {
+        name,
+        birthFormatted,
+        dateTimeFormatted,
+        code,
+        totalIGF,
+        pct,
+        igfClassLabel,
+        count0,
+        count1,
+        count2,
+        sortedDomains,
+        criticalQuestions,
+        contradictions
+      };
+
+      const hintBanner = document.getElementById('printHintBanner');
+      if (hintBanner) hintBanner.style.display = 'none';
+
+      const resultsEl = document.getElementById('resultsSection');
+      resultsEl.style.display = 'block';
+      resultsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
-    generateReport();
-  }
 
-  function resetBoard() {
-    answers = {};
-    lastCalcData = null;
-    document.getElementById('consulenteName').value = '';
-    document.getElementById('consulenteBirth').value = '';
-    document.getElementById('sessionNotes').value = '';
-    document.getElementById('resultsSection').style.display = 'none';
+    function copyTextFallback(text, btn, successLabel, defaultLabel) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand('copy');
+        if (btn) {
+          btn.textContent = successLabel;
+          setTimeout(() => { btn.textContent = defaultLabel; }, 2400);
+        }
+        showToast(successLabel, true);
+      } catch (e) {
+        showToast('Não foi possível copiar automaticamente. Use o botão Baixar / Imprimir PDF.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function copyCleanScoreboard() {
+      if (!lastReport) {
+        showToast('Gere o laudo primeiro antes de copiar o placar.');
+        return;
+      }
+      const r = lastReport;
+      const [p0, p1, p2] = computeExactPercentages([r.count0, r.count1, r.count2]);
+      const domLines = r.sortedDomains
+        .map(d => `- ${d.name} (${d.mineral}): ${d.score}/6 (${d.pct}%) — ${d.statusLabel}`)
+        .join('\n');
+      const critLines = r.criticalQuestions.length
+        ? r.criticalQuestions.map(q => `- [${q.domainName}] ${q.text}`).join('\n')
+        : '- Nenhuma cavidade em estado crítico (Caos = 2).';
+      const contraSection = r.contradictions.length
+        ? `\nALERTA DE CHECAGEM CRUZADA:\n${r.contradictions.map(c => `- ${c}`).join('\n')}\n`
+        : '';
+
+      const text =
+        `PONTEMETRIA ALQUÍMICA • LAUDO TÉCNICO (PO-1217)\n` +
+        `CÓDIGO: ${r.code}\n` +
+        `NOME: ${r.name}\n` +
+        `NASCIMENTO: ${r.birthFormatted} | DATA/HORA: ${r.dateTimeFormatted}\n\n` +
+        `ESTADO GERAL: ${r.igfClassLabel}\n` +
+        `IGF GLOBAL: ${r.totalIGF}/42 (${r.pct}%)\n` +
+        `DISTRIBUIÇÃO DAS 21 CAVIDADES: Soberania (0): ${r.count0} (${p0}%) | Inércia (1): ${r.count1} (${p1}%) | Caos (2): ${r.count2} (${p2}%)\n\n` +
+        `PLACAR DOS 7 DOMÍNIOS (MAIOR CAOS → MAIOR SOBERANIA):\n${domLines}\n\n` +
+        `CAVIDADES CRÍTICAS (NOTA 2):\n${critLines}\n` +
+        contraSection +
+        `pontemetria.org`;
+
+      copyTextFallback(text, document.getElementById('copySummaryBtn'), '✓ Placar Copiado!', 'Copiar Placar');
+    }
+
+    function copyOperatorTelemetry() {
+      if (!lastReport) {
+        showToast('Gere o laudo primeiro antes de copiar o registro técnico.');
+        return;
+      }
+      const r = lastReport;
+      const rawLines = domainsData.map(d => {
+        const qs = d.questions.map(q => `P${q.id}=${answers['q' + q.id]}`).join(', ');
+        const sum = d.questions.reduce((acc, q) => acc + answers['q' + q.id], 0);
+        return `${d.name} [${sum}/6]: ${qs}`;
+      }).join('\n');
+
+      const text =
+        `REGISTRO TÉCNICO OPERADOR • PONTEMETRIA (PO-1217)\n` +
+        `CÓDIGO: ${r.code} | ${r.name} (Nasc: ${r.birthFormatted})\n` +
+        `IGF: ${r.totalIGF}/42 (${r.pct}%) — ${r.igfClassLabel}\n` +
+        `Soberania(0)=${r.count0} | Inércia(1)=${r.count1} | Caos(2)=${r.count2}\n\n` +
+        `${rawLines}`;
+
+      copyTextFallback(
+        text,
+        document.getElementById('copyOperatorBtn'),
+        '✓ Registro Técnico Copiado!',
+        'Copiar Registro Técnico (Operador)'
+      );
+    }
+
     initUI();
     updateBoardState();
-  }
-
-  function formatBirthDateBR(isoDate) {
-    if (!isoDate) return "Não informada";
-    const parts = isoDate.split('-');
-    if (parts.length !== 3) return isoDate;
-    return parts[2] + '/' + parts[1] + '/' + parts[0];
-  }
-
-  function getThermometerAnalysis(pct) {
-    if (pct <= 20) {
-      return {
-        band: "0% a 20% • SOBERANIA CONSOLIDADA (Baixíssima Resistência)",
-        color: "#a16207",
-        arg: "Seu campo está limpo e com alta tração. Existem oscilações humanas normais, mas nenhum vazamento estrutural drenando sua energia."
-      };
-    }
-    if (pct <= 38) {
-      return {
-        band: "21% a 38% • SOBERANIA COM OSCILAÇÃO LEVE (Alerta Preventivo)",
-        color: "#475569",
-        arg: "Você ainda mantém o controle das rédeas, mas já existem pequenos ralos acumulando tensão silenciosa. Um ajuste agora impede bloqueios futuros."
-      };
-    }
-    if (pct <= 56) {
-      return {
-        band: "39% a 56% • ZONA DE INÉRCIA / REPRESA CHEIA (Estagnação)",
-        color: "#475569",
-        arg: "O organismo está rodando com o freio de mão puxado. Muita energia gasta no dia a dia para pouco avanço prático, gerando cansaço e sensação de andar em círculos."
-      };
-    }
-    if (pct <= 74) {
-      return {
-        band: "57% a 74% • DRENAGEM CRÍTICA ATIVA (Foco de Corte Urgente)",
-        color: "#dc2626",
-        arg: "Há uma hemorragia ativa nesse eixo principal. Enquanto você não estancar esse vazamento específico, qualquer esforço nas outras áreas continuará sendo sugado."
-      };
-    }
-    return {
-      band: "75% a 100% • SOBRECARGA SISTÊMICA (Múltiplos Eixos Pressionados)",
-      color: "#dc2626",
-      arg: "O sistema entrou em modo de defesa e sobrecarga. Não tente resolver tudo de uma vez — isole apenas o foco principal para devolver fôlego e clareza primeiro."
-    };
-  }
-
-  function buildDynamicSynthesis(scores, totalIGF) {
-    const relScore = scores.d5 + scores.d7;
-    const finScore = scores.d2 + scores.d6;
-    const healthScore = scores.d3 + scores.d1;
-    const throatScore = scores.d4;
-
-    const areas = Array.of(
-      { key: "REL", title: "RELACIONAMENTO & VÍNCULOS", score: relScore, dA: scores.d5, nA: "Coração", dB: scores.d7, nB: "Esqueleto" },
-      { key: "FIN", title: "FINANÇAS & MATERIAL", score: finScore, dA: scores.d2, nA: "Pés", dB: scores.d6, nB: "Ventre" },
-      { key: "HEA", title: "SAÚDE & VITALIDADE", score: healthScore, dA: scores.d3, nA: "Pulmões", dB: scores.d1, nB: "Cabeça" }
-    ).sort((a, b) => b.score - a.score);
-
-    const primary = areas.at(0);
-    const secondary = areas.at(1);
-
-    let activeAxisLabel = "";
-    if (primary.dA > 0 && primary.dB > 0) {
-      activeAxisLabel = "Eixo " + primary.nA + " (" + primary.dA + "/6) + " + primary.nB + " (" + primary.dB + "/6)";
-    } else if (primary.dA > 0) {
-      activeAxisLabel = "Foco Isolado em " + primary.nA + " (" + primary.dA + "/6) — " + primary.nB + " preservado";
-    } else {
-      activeAxisLabel = "Foco Isolado em " + primary.nB + " (" + primary.dB + "/6) — " + primary.nA + " preservado";
-    }
-
-    let confirmItems = [];
-    if (primary.key === "REL") {
-      confirmItems = Array.of(
-        { label: "1. Fato Real (Sem generalizar):", q: `Não me diga 'falta de diálogo'. Qual episódio concreto aconteceu nos últimos 7 dias com seu parceiro(a) ou familiar que deixou você engasgado ou magoado?` },
-        { label: "2. Reação na Hora H:", q: `Naquele exato momento, você engoliu seco para evitar briga, discutiu no impulso ou se afastou esperando o outro adivinhar?` },
-        { label: "3. Histórico (O que já falhou):", q: `Qual atitude você já tentou tomar nesse vínculo antes (cobrar, ceder demais, ameaçar sair) que não mudou nada?` }
-      );
-    } else if (primary.key === "FIN") {
-      confirmItems = Array.of(
-        { label: "1. Fato Real (Sem generalizar):", q: `Não me diga 'o mercado está difícil'. Qual situação concreta de dinheiro, projeto travado ou acordo mal fechado tirou seu sono nos últimos 7 dias?` },
-        { label: "2. Reação na Hora H:", q: `Quando a conta aperta ou o projeto trava, você paralisa calculando demais, abre outra frente nova sem fechar a antiga ou gasta para aliviar a tensão?` },
-        { label: "3. Histórico (O que já falhou):", q: `Qual planilha, meta ou tentativa de organização você já começou antes e abandonou antes de completar 15 dias?` }
-      );
-    } else {
-      confirmItems = Array.of(
-        { label: "1. Fato Real (Sem termos clínicos):", q: `Em qual momento exato do seu dia (ao acordar, no trabalho ou na hora de deitar) o seu corpo acusa aperto no peito, mente acelerada ou exaustão?` },
-        { label: "2. Reação na Hora H:", q: `Quando essa tensão bate, você força o ritmo ignorando o cansaço, fica remoendo cenários na cabeça ou busca alguma distração rápida para anestesiar?` },
-        { label: "3. Histórico (O que já falhou):", q: `O que você já tentou fazer para desacelerar ou dormir melhor que não funcionou porque sua cabeça não desligava?` }
-      );
-    }
-
-    if (totalIGF <= 12) {
-      return {
-        isSovereign: true,
-        title: "TERRITÓRIO EM SOBERANIA ATIVA",
-        sub: "Nenhum eixo crítico pressionado • Campo alinhado para expansão",
-        paragraph: "A leitura mostra coerência entre o que você decide, o que você executa e os limites que você sustenta. Não há drenos abertos; o momento é de consolidar conquistas e expandir seus próximos projetos.",
-        dualityNote: "",
-        confirmItems: confirmItems
-      };
-    }
-
-    let paragraph = "";
-    if (primary.key === "REL") {
-      paragraph = "O cruzamento aponta que o centro de desgaste está na forma como você se vincula e sustenta limites. ";
-      if (scores.d5 >= 3 && scores.d7 >= 3) {
-        paragraph += "A combinação entre apego emocional acelerado (Coração) e dificuldade de encerrar situações já desgastadas (Esqueleto) faz você investir energia onde não há retorno e aceitar menos do que merece por receio do vazio.";
-      } else if (scores.d5 >= 3) {
-        paragraph += "O peso recai sobre o Coração (" + scores.d5 + "/6), indicando que seu humor e segurança interna estão oscilando demais conforme a atenção ou aprovação das pessoas próximas (enquanto o Esqueleto permanece preservado).";
-      } else {
-        paragraph += "O peso recai sobre o Esqueleto (" + scores.d7 + "/6), mostrando retenção de mágoas antigas ou manutenção de vínculos que já cumpriram seu ciclo.";
-      }
-    } else if (primary.key === "FIN") {
-      paragraph = "O cruzamento revela que a energia vital está vazando na execução prática e na retenção de recursos. ";
-      if (scores.d2 >= 3 && scores.d6 >= 3) {
-        paragraph += "Enquanto os Pés acusam esforço sem acabativa e dinheiro escorrendo, o Ventre mostra impulsividade e busca por compensações imediatas que furam o planejamento e sabotam o caixa.";
-      } else if (scores.d2 >= 3) {
-        paragraph += "O gargalo está concentrado nos Pés (" + scores.d2 + "/6): excesso de movimento sem fechamento de ciclos, gerando cansaço produtivo sem acúmulo material correspondente.";
-      } else {
-        paragraph += "O gargalo está concentrado no Ventre (" + scores.d6 + "/6): decisões precipitadas sob pressão e consumo usado como válvula de escape emocional.";
-      }
-    } else {
-      paragraph = "O cruzamento indica sobrecarga na vitalidade física e no ritmo do sistema nervoso (desgaste energético e tensão acumulada, sem conotação clínica). ";
-      if (scores.d3 >= 3 && scores.d1 >= 3) {
-        paragraph += "Viver armado em estado de alerta constante (Pulmões) somado ao excesso de cálculo mental e dúvida (Cabeça) está drenando seu fôlego, prejudicando o descanso e gerando aperto no peito e cansaço contínuo.";
-      } else if (scores.d3 >= 3) {
-        paragraph += "O peso está concentrado nos Pulmões (" + scores.d3 + "/6): hipervigilância e dificuldade de baixar a guarda no dia a dia, mantendo o corpo em tensão defensiva.";
-      } else {
-        paragraph += "O peso está concentrado na Cabeça (" + scores.d1 + "/6): fadiga por excesso de antecipação de cenários, dúvida e névoa mental nas horas decisivas (enquanto a fronteira dos Pulmões permanece intacta).";
-      }
-    }
-
-    if (throatScore >= 3) {
-      paragraph += " Além disso, a Garganta elevada (" + throatScore + "/6) mostra que engolir verdades ou reagir verbalmente no impulso está amplificando diretamente esse desgaste.";
-    }
-
-    let dualityText = "";
-    if (secondary.score >= 5 && (primary.score - secondary.score) <= 2) {
-      dualityText = "⚖️ Nota de Dualidade para o Operador: O eixo " + secondary.title + " (" + secondary.score + "/12 pts) também está fortemente pressionado. Pese na conversa como o travamento em " + primary.title + " está drenando diretamente " + secondary.title + ".";
-    }
-
-    return {
-      isSovereign: false,
-      title: primary.title,
-      sub: activeAxisLabel + " concentrando o maior peso da leitura",
-      paragraph: paragraph,
-      dualityNote: dualityText,
-      confirmItems: confirmItems
-    };
-  }
-
-  function generateReport() {
-    if (Object.keys(answers).length < 21) {
-      showToast("Preencha todas as 21 cavidades da Prancha antes de revelar o Raio-X.");
-      return;
-    }
-    playMetallicClack(2);
-    let totalIGF = 0, sulfurVertical = 0, mercuryVertical = 0, saltVertical = 0;
-    const domainScores = {}, signatureParts = [];
-    let chaosCount = 0;
-
-    domainsData.forEach(d => {
-      let sum = 0, subSig = "";
-      d.questions.forEach((q, idx) => {
-        const v = answers['q' + q.id];
-        sum += v;
-        subSig += v;
-        if (idx === 0) sulfurVertical += v;
-        if (idx === 1) mercuryVertical += v;
-        if (idx === 2) saltVertical += v;
-      });
-      domainScores['d' + d.id] = sum;
-      if (sum >= 5) chaosCount++;
-      totalIGF += sum;
-      signatureParts.push(subSig);
-    });
-
-    const basePct = (totalIGF / 42) * 100;
-    const chaosBonus = chaosCount * 4;
-    const dualFriction = ((domainScores.d5 + domainScores.d7 >= 7) && (domainScores.d2 + domainScores.d6 >= 7)) ? 3 : 0;
-    const finalPct = Math.min(100, Math.round(basePct + chaosBonus + dualFriction));
-    const synthesis = buildDynamicSynthesis(domainScores, totalIGF);
-
-    const painCard = document.getElementById('painCard');
-    const painTag = document.getElementById('painTag');
-    if (synthesis.isSovereign) {
-      painCard.className = "pain-hero-card sovereign-mode";
-      painTag.className = "pain-tag gold-tag";
-      painTag.innerText = "👑 ESTADO GERAL DO ORGANISMO";
-    } else {
-      painCard.className = "pain-hero-card";
-      painTag.className = "pain-tag";
-      painTag.innerText = "🎯 ONDE ESTÁ ACUSANDO A DOR PRINCIPAL";
-    }
-    document.getElementById('painTitle').innerText = synthesis.title;
-    document.getElementById('painSub').innerText = synthesis.sub;
-
-    const thermo = getThermometerAnalysis(finalPct);
-    document.getElementById('thermoPct').innerText = finalPct + '%';
-    const bandEl = document.getElementById('thermoBand');
-    bandEl.innerText = thermo.band;
-    bandEl.style.color = thermo.color;
-    document.getElementById('thermoBarFill').style.width = finalPct + '%';
-    document.getElementById('thermoArg').innerText = thermo.arg;
-    document.getElementById('thermoMeta').innerText =
-      'IGF Bruto: ' + totalIGF + '/42 | Assinatura da Matriz: ' + signatureParts.join('-');
-
-    document.getElementById('synthesisText').innerText = synthesis.paragraph;
-
-    const confirmBox = document.getElementById('dynamicConfirmQuestions');
-    confirmBox.innerHTML = '';
-    synthesis.confirmItems.forEach(item => {
-      const row = document.createElement('div');
-      const strong = document.createElement('strong');
-      strong.textContent = item.label + ' ';
-      row.appendChild(strong);
-      row.appendChild(document.createTextNode(item.q));
-      confirmBox.appendChild(row);
-    });
-
-    const dualityBox = document.getElementById('dualityBox');
-    if (synthesis.dualityNote) {
-      dualityBox.style.display = 'block';
-      dualityBox.textContent = synthesis.dualityNote;
-    } else {
-      dualityBox.style.display = 'none';
-    }
-
-    const sortedDomains = Array.from(domainsData).sort((a, b) => domainScores['d' + b.id] - domainScores['d' + a.id]);
-    const cleanList = document.getElementById('cleanDomainsList');
-    cleanList.innerHTML = '';
-    sortedDomains.forEach((d, idx) => {
-      const s = domainScores['d' + d.id];
-      let cls = 'st-sov', statusText = 'Soberania (0–2)';
-      if (s >= 5) {
-        cls = 'st-chaos';
-        statusText = idx === 0 ? 'ESTADO DE CAOS (5–6) • FOCO PRINCIPAL' : 'ESTADO DE CAOS (5–6)';
-      } else if (s >= 3) {
-        cls = 'st-inert';
-        statusText = 'INERTE (3–4) • REVISÃO';
-      }
-      const li = document.createElement('li');
-      li.className = cls;
-      const spLeft = document.createElement('span');
-      spLeft.textContent = d.name + ' (' + d.subtitle + ')';
-      const spRight = document.createElement('span');
-      spRight.textContent = s + '/6 — ' + statusText;
-      li.appendChild(spLeft);
-      li.appendChild(spRight);
-      cleanList.appendChild(li);
-    });
-
-    lastCalcData = {
-      totalIGF, finalPct, thermoBand: thermo.band,
-      signature: signatureParts.join('-'),
-      painTitle: synthesis.title,
-      painSub: synthesis.sub,
-      paragraph: synthesis.paragraph,
-      dualityPlain: dualityBox.innerText || "Nenhuma dualidade secundária crítica.",
-      domainScores, sulfurVertical, mercuryVertical, saltVertical,
-      basePct: Math.round(basePct), chaosBonus, dualFriction
-    };
-
-    document.getElementById('resultsSection').style.display = 'block';
-    document.getElementById('resultsSection').scrollIntoView({ behavior: 'smooth' });
-  }
-
-  function copyUnifiedReport() {
-    if (!lastCalcData) {
-      showToast("Gere o Raio-X primeiro antes de copiar.");
-      return;
-    }
-    const name = document.getElementById('consulenteName').value.trim() || "Consulente";
-    const birthRaw = document.getElementById('consulenteBirth').value.trim();
-    const birthFormatted = formatBirthDateBR(birthRaw);
-    const notes = document.getElementById('sessionNotes').value.trim() || "Nenhuma observação adicional registrada na sessão.";
-    const individualLines = domainsData.map(d => {
-      const qStr = d.questions.map(q => 'P' + q.id + '=' + answers['q' + q.id]).join(' | ');
-      return d.name + ' [' + lastCalcData.domainScores['d' + d.id] + '/6]: ' + qStr;
-    }).join('\n');
-
-    const exportText =
-      '=== RAIO-X PONTEMETRIA ALQUÍMICA — ' + name.toUpperCase() + ' ===\n' +
-      'DATA DE NASCIMENTO: ' + birthFormatted + '\n' +
-      'DOR PRINCIPAL ACUSADA: ' + lastCalcData.painTitle + '\n' +
-      'Eixo: ' + lastCalcData.painSub + '\n\n' +
-      'TERMÔMETRO DE DRENAGEM GLOBAL (REFERÊNCIA DE RETORNO):\n' +
-      'Índice: ' + lastCalcData.finalPct + '% (' + lastCalcData.thermoBand + ')\n' +
-      'IGF Bruto: ' + lastCalcData.totalIGF + '/42 | Assinatura: ' + lastCalcData.signature + '\n\n' +
-      'SÍNTESE CRUZADA:\n' +
-      lastCalcData.paragraph + '\n' +
-      'Dualidade: ' + lastCalcData.dualityPlain + '\n\n' +
-      'ANCORAGEM DE REALIDADE (FATO / REAÇÃO / HISTÓRICO):\n' +
-      notes + '\n\n' +
-      'MAPA DOS 7 DOMÍNIOS (0-2 SOBERANIA | 3-4 INERTE | 5-6 CAOS):\n' +
-      document.getElementById('cleanDomainsList').innerText + '\n\n' +
-      '--- TELEMETRIA TÉCNICA PURA (CADERNO 2 / IA) ---\n' +
-      'Composição %: Base ' + lastCalcData.basePct + '% + Caos +' + lastCalcData.chaosBonus + '% + Atrito +' + lastCalcData.dualFriction + '% = ' + lastCalcData.finalPct + '%\n' +
-      'Tria Prima Vertical: Enxofre=' + lastCalcData.sulfurVertical + '/14 | Mercúrio=' + lastCalcData.mercuryVertical + '/14 | Sal=' + lastCalcData.saltVertical + '/14\n' +
-      individualLines + '\n' +
-      '=========================================================';
-
-    const btn = document.getElementById('copyBtn');
-    fallbackCopyText(exportText, btn);
-  }
-
-  function fallbackCopyText(text, btn) {
-    const textArea = document.createElement("textarea");
-    textArea.value = text;
-    textArea.style.position = "fixed";
-    textArea.style.left = "-9999px";
-    document.body.appendChild(textArea);
-    textArea.focus();
-    textArea.select();
-    try {
-      document.execCommand('copy');
-      btn.innerText = "✓ RAIO-X + ANCORAGEM COPIADOS!";
-      showToast("Raio-X + Telemetria copiados para a área de transferência!", true);
-      setTimeout(() => { btn.innerText = "Copiar Raio-X + Confirmação para Caderno IA"; }, 2500);
-    } catch (err) {
-      showToast("Não foi possível copiar automaticamente.");
-    }
-    document.body.removeChild(textArea);
-  }
-
-  initUI();
-  updateBoardState();
-</script>
+  </script>
 </body>
 </html>
